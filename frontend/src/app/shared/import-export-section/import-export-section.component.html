@@ -1,0 +1,36 @@
+<div class="card form-card">
+  <h2>{{ title | translate }}</h2>
+  <ng-content></ng-content>
+  <div class="import-export-actions">
+    <button (click)="exportClicked.emit()" [disabled]="disableExport" class="btn btn-ghost btn-sm">{{ exportBtnKey | translate }}</button>
+    <label class="btn btn-ghost btn-sm" [class.disabled]="importing">
+      {{ importing ? (importingKey | translate) : (importBtnKey | translate) }}
+      <input type="file" accept=".json" (change)="importFile.emit($event)" style="display:none" [disabled]="importing" />
+    </label>
+    @if (!confirmDeleteAll) {
+      <button (click)="confirmDeleteAll = true" [disabled]="disableDeleteAll" class="btn btn-danger btn-sm">{{ 'COMMON.DELETE_ALL' | translate }}</button>
+    } @else {
+      <span class="delete-all-confirm">
+        {{ 'COMMON.SURE' | translate }}
+        <button (click)="onDeleteAllConfirmed()" class="btn btn-danger btn-sm">{{ 'COMMON.YES' | translate }}</button>
+        <button (click)="confirmDeleteAll = false" class="btn btn-ghost btn-sm">{{ 'COMMON.NO' | translate }}</button>
+      </span>
+    }
+  </div>
+  @if (importResult) {
+    <div class="success mt">{{ importResult }}</div>
+  }
+  @if (importIgnored.length) {
+    <div class="warning mt">
+      {{ ignoredLabelKey | translate }}
+      <ul>
+        @for (item of importIgnored; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </div>
+  }
+  @if (importError) {
+    <div class="error mt">{{ importError }}</div>
+  }
+</div>

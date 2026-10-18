@@ -1,0 +1,843 @@
+[
+  {
+    "user_email": "alan@alan.com",
+    "templates": [
+      {
+        "name": "Leg day",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Barbell squat",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 50
+              },
+              {
+                "reps": 12,
+                "weight_kg": 50
+              },
+              {
+                "reps": 12,
+                "weight_kg": 50
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable kickback",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable hip abduction",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Calf raises",
+            "sets": [
+              {
+                "reps": 25,
+                "weight_kg": 0
+              },
+              {
+                "reps": 25,
+                "weight_kg": 0
+              },
+              {
+                "reps": 25,
+                "weight_kg": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pull day",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Pull-ups wide",
+            "sets": [
+              {
+                "reps": 7,
+                "weight_kg": 0
+              },
+              {
+                "reps": 5,
+                "weight_kg": 0
+              },
+              {
+                "reps": 5,
+                "weight_kg": 0
+              },
+              {
+                "reps": 4,
+                "weight_kg": 0
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Chin-ups",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 0
+              },
+              {
+                "reps": 6,
+                "weight_kg": 0
+              },
+              {
+                "reps": 7,
+                "weight_kg": 0
+              },
+              {
+                "reps": 6,
+                "weight_kg": 0
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable lat pulldown",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 50
+              },
+              {
+                "reps": 10,
+                "weight_kg": 50
+              },
+              {
+                "reps": 10,
+                "weight_kg": 50
+              },
+              {
+                "reps": 10,
+                "weight_kg": 50
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable row",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 40
+              },
+              {
+                "reps": 12,
+                "weight_kg": 46
+              },
+              {
+                "reps": 12,
+                "weight_kg": 52
+              },
+              {
+                "reps": 12,
+                "weight_kg": 52
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Incline sit-ups",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 0
+              },
+              {
+                "reps": 12,
+                "weight_kg": 0
+              },
+              {
+                "reps": 12,
+                "weight_kg": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Push at Ophelie's",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Cable lat pulldown",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 50
+              },
+              {
+                "reps": 10,
+                "weight_kg": 55
+              },
+              {
+                "reps": 10,
+                "weight_kg": 55
+              },
+              {
+                "reps": 10,
+                "weight_kg": 55
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Butterfly",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 20
+              },
+              {
+                "reps": 10,
+                "weight_kg": 25
+              },
+              {
+                "reps": 10,
+                "weight_kg": 25
+              },
+              {
+                "reps": 10,
+                "weight_kg": 25
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Chest press",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 55
+              },
+              {
+                "reps": 12,
+                "weight_kg": 55
+              },
+              {
+                "reps": 12,
+                "weight_kg": 60
+              },
+              {
+                "reps": 12,
+                "weight_kg": 60
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable single arm crossover",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 5
+              },
+              {
+                "reps": 12,
+                "weight_kg": 5
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable rope pushdown",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 25
+              },
+              {
+                "reps": 10,
+                "weight_kg": 25
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Push day",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Bench press",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 50
+              },
+              {
+                "reps": 10,
+                "weight_kg": 60
+              },
+              {
+                "reps": 10,
+                "weight_kg": 68
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Barbell overhead press",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 32
+              },
+              {
+                "reps": 10,
+                "weight_kg": 34
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable rope pushdown",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 24
+              },
+              {
+                "reps": 10,
+                "weight_kg": 26
+              },
+              {
+                "reps": 10,
+                "weight_kg": 26
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Barbell curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 26
+              },
+              {
+                "reps": 12,
+                "weight_kg": 30
+              },
+              {
+                "reps": 12,
+                "weight_kg": 34
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Dumbbell side lateral",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 12
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12
+              },
+              {
+                "reps": 10,
+                "weight_kg": 12
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "user_email": "ophelie-millet@hotmail.fr",
+    "templates": [
+      {
+        "name": "Back and arms (N)",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Barbell overhead press",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 14
+              },
+              {
+                "reps": 12,
+                "weight_kg": 14
+              },
+              {
+                "reps": 12,
+                "weight_kg": 14
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable lat pulldown",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 24
+              },
+              {
+                "reps": 10,
+                "weight_kg": 24
+              },
+              {
+                "reps": 10,
+                "weight_kg": 24
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Barbell curl",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 14
+              },
+              {
+                "reps": 12,
+                "weight_kg": 14
+              },
+              {
+                "reps": 12,
+                "weight_kg": 14
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Chin-ups",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": -20
+              },
+              {
+                "reps": 10,
+                "weight_kg": -20
+              },
+              {
+                "reps": 10,
+                "weight_kg": -20
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable rope pushdown",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 8
+              },
+              {
+                "reps": 12,
+                "weight_kg": 8
+              },
+              {
+                "reps": 12,
+                "weight_kg": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Back and arms (P)",
+        "exercises": [
+          {
+            "type": "cardio",
+            "exercise_name": "Stair climbing",
+            "sets": [
+              {
+                "duration_s": 1200,
+                "difficulty": 8,
+                "speed_kmh": null,
+                "distance_m": null
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable lat pulldown",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 25
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Chin-ups",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": -21
+              },
+              {
+                "reps": 10,
+                "weight_kg": -21
+              },
+              {
+                "reps": 10,
+                "weight_kg": -21
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Dips",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": -21
+              },
+              {
+                "reps": 10,
+                "weight_kg": -21
+              },
+              {
+                "reps": 10,
+                "weight_kg": -21
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable row",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 20
+              },
+              {
+                "reps": 12,
+                "weight_kg": 20
+              },
+              {
+                "reps": 12,
+                "weight_kg": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Curl (P)",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Dumbbell overhead press",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 8
+              },
+              {
+                "reps": 10,
+                "weight_kg": 8
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Dumbbell side lateral",
+            "sets": [
+              {
+                "reps": 12,
+                "weight_kg": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 6
+              },
+              {
+                "reps": 12,
+                "weight_kg": 6
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Dumbbell alternating curl",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Dumbbell hammer curl",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6
+              },
+              {
+                "reps": 10,
+                "weight_kg": 6
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Dumbbell row unilateral",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 10
+              },
+              {
+                "reps": 10,
+                "weight_kg": 10
+              },
+              {
+                "reps": 10,
+                "weight_kg": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Low body (N)",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Barbell squat",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Barbell hip thrust",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              },
+              {
+                "reps": 10,
+                "weight_kg": 30
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable kickback",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 7
+              },
+              {
+                "reps": 10,
+                "weight_kg": 7
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable hip abduction",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 3
+              },
+              {
+                "reps": 10,
+                "weight_kg": 3
+              },
+              {
+                "reps": 10,
+                "weight_kg": 3
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pull-ups training",
+        "exercises": [
+          {
+            "type": "strength",
+            "exercise_name": "Negative pull-ups",
+            "sets": [
+              {
+                "reps": 3,
+                "weight_kg": 0
+              },
+              {
+                "reps": 3,
+                "weight_kg": 0
+              },
+              {
+                "reps": 3,
+                "weight_kg": 0
+              },
+              {
+                "reps": 3,
+                "weight_kg": 0
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Scapular pull-ups",
+            "sets": [
+              {
+                "reps": 8,
+                "weight_kg": 0
+              },
+              {
+                "reps": 8,
+                "weight_kg": 0
+              },
+              {
+                "reps": 8,
+                "weight_kg": 0
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Pull-ups hold",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 0
+              },
+              {
+                "reps": 10,
+                "weight_kg": 0
+              },
+              {
+                "reps": 10,
+                "weight_kg": 0
+              }
+            ]
+          },
+          {
+            "type": "strength",
+            "exercise_name": "Cable row",
+            "sets": [
+              {
+                "reps": 10,
+                "weight_kg": 20
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20
+              },
+              {
+                "reps": 10,
+                "weight_kg": 20
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

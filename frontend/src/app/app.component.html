@@ -1,0 +1,40 @@
+<nav class="navbar">
+  <a routerLink="/" class="nav-brand">Alan Bignon</a>
+
+  <button class="hamburger" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <div class="nav-links" [class.open]="menuOpen">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">{{ 'NAV.PORTFOLIO' | translate }}</a>
+    <a routerLink="/dashboard" [class.active]="isWorkoutActive" (click)="closeMenu()">{{ 'NAV.WORKOUTS' | translate }}</a>
+    @if (auth.loggedIn()) {
+      @if (auth.isAdmin()) {
+        <span class="nav-pseudo" routerLink="/admin" (click)="closeMenu()">{{ auth.pseudo() }}</span>
+      } @else {
+        <span class="nav-pseudo">{{ auth.pseudo() }}</span>
+      }
+    } @else {
+      <a href="#" (click)="$event.preventDefault(); auth.redirectToLogin(); closeMenu()">{{ 'NAV.LOGIN' | translate }}</a>
+    }
+    @if (!auth.loggedIn()) {
+      <button class="btn btn-ghost btn-sm lang-toggle" (click)="toggleLang()">{{ currentLang === 'en' ? 'EN' : 'FR' }}</button>
+    }
+    @if (auth.loggedIn()) {
+      <a class="apps-link" [href]="appsUrl" aria-label="Apps">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+      </a>
+    }
+  </div>
+</nav>
+
+<main>
+  <router-outlet />
+</main>

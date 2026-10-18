@@ -1,0 +1,262 @@
+<div class="page">
+  <div class="page-header">
+    <nav class="workout-subnav">
+      <a routerLink="/dashboard" routerLinkActive="active">{{ 'NAV.DASHBOARD' | translate }}</a>
+      <a routerLink="/workouts" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ 'NAV.SESSIONS' | translate }}</a>
+      @if (auth.loggedIn()) {
+        <a routerLink="/templates" routerLinkActive="active">{{ 'NAV.TEMPLATES' | translate }}</a>
+        <a routerLink="/circuits" routerLinkActive="active">{{ 'NAV.CIRCUITS' | translate }}</a>
+        <a routerLink="/exercises" routerLinkActive="active">{{ 'NAV.EXERCISES' | translate }}</a>
+        <a routerLink="/equipments" routerLinkActive="active">{{ 'NAV.EQUIPMENTS' | translate }}</a>
+      }
+    </nav>
+  </div>
+
+  <div class="workout-toolbar">
+    <div class="workout-toolbar-left">
+      <div class="toolbar-group">
+        <input
+          [(ngModel)]="filterText"
+          (ngModelChange)="onFilterChange()"
+          type="text"
+          [placeholder]="'EXERCISES.SEARCH_PLACEHOLDER' | translate"
+          class="form-control"
+        />
+      </div>
+      <div class="toolbar-group">
+        <select [(ngModel)]="filterType" (ngModelChange)="onFilterChange()" class="filter-select">
+          <option value="">{{ 'EXERCISES.FILTER_ALL_TYPES' | translate }}</option>
+          <option value="strength">{{ 'EXERCISES.STRENGTH' | translate }}</option>
+          <option value="cardio">{{ 'EXERCISES.CARDIO' | translate }}</option>
+        </select>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-ghost muscle-filter-btn" [class.active]="showMuscleFilter || filterMuscles.length > 0" (click)="showMuscleFilter = !showMuscleFilter">
+          {{ 'EXERCISES.FILTER_MUSCLE_BTN' | translate }}
+          @if (filterMuscles.length > 0) {
+            <span class="muscle-filter-count">{{ filterMuscles.length }}</span>
+          }
+        </button>
+      </div>
+    </div>
+    <div class="workout-toolbar-right">
+      <button class="btn btn-primary" (click)="showForm = !showForm">
+        {{ showForm ? ('COMMON.CANCEL' | translate) : ('EXERCISES.NEW' | translate) }}
+      </button>
+    </div>
+  </div>
+
+  @if (showMuscleFilter) {
+    <div class="muscle-filter-panel card">
+      <app-muscle-selector
+        [selectedMuscles]="filterMuscles"
+        (selectedMusclesChange)="filterMuscles = $event; onFilterChange()"
+        [toggleMode]="true"
+        [showMuscles]="false">
+      </app-muscle-selector>
+    </div>
+  }
+
+  @if (showForm) {
+  <div class="card form-card">
+    <h2>{{ 'EXERCISES.ADD_TITLE' | translate }}</h2>
+    <div class="form-row">
+      <div class="form-group flex-2">
+        <label>{{ 'EXERCISES.NAME' | translate }}</label>
+        <input [(ngModel)]="newName" type="text" [placeholder]="'EXERCISES.NAME_PLACEHOLDER' | translate" class="form-control" maxlength="100" />
+      </div>
+      <div class="form-group">
+        <label>{{ 'EXERCISES.TYPE' | translate }}</label>
+        <select [(ngModel)]="newType" class="form-control">
+          <option value="strength">{{ 'EXERCISES.STRENGTH' | translate }}</option>
+          <option value="cardio">{{ 'EXERCISES.CARDIO' | translate }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{ 'EXERCISES.MUSCLES' | translate }}</label>
+      <app-muscle-selector [(selectedMuscles)]="selectedMuscles"></app-muscle-selector>
+    </div>
+    <div class="form-group">
+      <label>{{ 'EXERCISES.EQUIPMENTS' | translate }}</label>
+      <app-equipment-selector [(selected)]="selectedEquipments"></app-equipment-selector>
+    </div>
+    @if (saveError) {
+      <div class="error">{{ saveError }}</div>
+    }
+    @if (saveSuccess) {
+      <div class="success">{{ saveSuccess }}</div>
+    }
+    <button (click)="addExercise()" [disabled]="saving" class="btn btn-primary">
+      {{ saving ? ('EXERCISES.SAVING' | translate) : ('EXERCISES.ADD_BTN' | translate) }}
+    </button>
+  </div>
+  }
+
+  <!-- Exercise list -->
+  @if (loading) {
+    <div class="loading">{{ 'EXERCISES.LOADING' | translate }}</div>
+  }
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (!loading && exercises.length === 0 && !error) {
+    <div class="empty">
+      {{ (filterText || filterType || filterMuscles.length ? 'EXERCISES.EMPTY_FILTER' : 'EXERCISES.EMPTY') | translate }}
+    </div>
+  }
+
+  @if (exercises.length > 0) {
+    <div class="card exercise-table-card">
+      <table class="exercise-table">
+        <thead>
+          <tr>
+            <th>{{ 'EXERCISES.NAME' | translate }}</th>
+            <th>{{ 'EXERCISES.TYPE' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ex of exercises; track ex.id) {
+            <tr>
+              <td><button class="btn-link" (click)="openHistory(ex)">{{ ex.name }}</button></td>
+              <td>
+                <div class="cell-flex">
+                  <span class="badge" [class.badge-strength]="ex.type === 'strength'" [class.badge-cardio]="ex.type === 'cardio'">
+                    {{ (ex.type === 'strength' ? 'EXERCISES.STRENGTH' : 'EXERCISES.CARDIO') | translate }}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div class="row-actions">
+                  @if (ex.muscles.length > 0 || ex.equipments.length > 0) {
+                    <button class="btn btn-ghost btn-sm" (click)="openDetail(ex)">{{ 'WORKOUTS.DETAILS' | translate }}</button>
+                  }
+                  <a [routerLink]="['/exercises', ex.id, 'edit']" class="btn btn-ghost btn-sm">{{ 'EXERCISES.EDIT' | translate }}</a>
+                  <button (click)="delete(ex.id)" class="btn btn-danger btn-sm">{{ 'EXERCISES.DELETE' | translate }}</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (loadingMore) {
+    <div class="loading-more">{{ 'COMMON.LOADING' | translate }}</div>
+  }
+  <div #scrollSentinel class="scroll-sentinel"></div>
+</div>
+
+@if (historyExercise !== null) {
+  <div class="detail-modal-overlay" (click)="closeHistory()">
+    <div class="detail-modal history-modal" (click)="$event.stopPropagation()">
+      <button class="detail-modal-close" (click)="closeHistory()">×</button>
+      <h2 class="history-modal-title">{{ historyExercise.name }}</h2>
+
+      <div class="history-user-select">
+        <label>{{ 'EXERCISES.HISTORY_USER' | translate }}</label>
+        <select [(ngModel)]="historyUserId" (ngModelChange)="onHistoryUserChange()" class="filter-select">
+          @for (u of historyUsers; track u.id) {
+            <option [ngValue]="u.id">{{ u.pseudo ?? u.id }}</option>
+          }
+        </select>
+      </div>
+
+      @if (historyLoading) {
+        <div class="loading">{{ 'COMMON.LOADING' | translate }}</div>
+      } @else if (historyError) {
+        <div class="error">{{ historyError }}</div>
+      } @else if (historyWorkouts.length === 0) {
+        <div class="empty">{{ 'EXERCISES.HISTORY_EMPTY' | translate }}</div>
+      } @else {
+        <div class="history-list">
+          @for (w of historyWorkouts; track w.id) {
+            <div class="history-entry">
+              <div class="history-date">{{ w.date }}</div>
+              @for (we of flatExercises(w); track we.id) {
+                @if (we.exercise_id === historyExercise.id) {
+                  <ul class="history-sets">
+                    @for (s of we.sets; track s.id; let i = $index) {
+                      <li>{{ 'WORKOUTS.SET' | translate }} {{ i + 1 }}:
+                        @if (s.reps) { {{ s.reps }} {{ 'WORKOUTS.REPS' | translate }}}
+                        @if (s.weight_kg) { × {{ s.weight_kg }} kg}
+                        @if (s.duration_s) { · {{ s.duration_s | formatDuration }}}
+                        @if (s.speed_kmh) { · {{ s.speed_kmh }} km/h}
+                        @if (s.difficulty) { · {{ s.difficulty }}}
+                        @if (s.distance_m) { · {{ s.distance_m | formatDistance }}}
+                      </li>
+                    }
+                  </ul>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}
+
+@if (detailExercise !== null) {
+  <div class="detail-modal-overlay" (click)="closeDetail()">
+    <div class="detail-modal" (click)="$event.stopPropagation()">
+      <button class="detail-modal-close" (click)="closeDetail()">×</button>
+
+      <div class="detail-modal-body">
+        <div class="detail-col detail-col-exercises">
+          <div class="detail-section-title">{{ 'WORKOUT_FORM.EXERCISE' | translate }}</div>
+          <ul class="detail-exercise-list">
+            <li class="detail-exercise-item selected">
+              <span class="detail-exercise-name">{{ detailExercise.name }}</span>
+            </li>
+          </ul>
+
+          <div class="detail-info-mobile">
+            <div class="detail-section-title" style="margin-top: 1rem">{{ 'WORKOUTS.MUSCLES_WORKED' | translate }}</div>
+            @if (detailExercise.muscles.length > 0) {
+              <ul class="detail-info-list">
+                @for (m of detailExercise.muscles; track m.name) { <li>{{ m.name }}</li> }
+              </ul>
+            } @else {
+              <span class="hint">—</span>
+            }
+            <div class="detail-section-title" style="margin-top: 1rem">{{ 'WORKOUTS.EQUIPMENTS' | translate }}</div>
+            @if (detailExercise.equipments.length > 0) {
+              <ul class="detail-info-list">
+                @for (eq of detailExercise.equipments; track eq.id) { <li>{{ eq.name }}</li> }
+              </ul>
+            } @else {
+              <span class="hint">—</span>
+            }
+          </div>
+        </div>
+
+        <div class="detail-col detail-col-svgs">
+          <app-muscle-selector [selectedMuscles]="detailExercise.muscles" [readonly]="true" [showMuscles]="false"></app-muscle-selector>
+        </div>
+
+        <div class="detail-col detail-col-info">
+          <div class="detail-section-title">{{ 'WORKOUTS.MUSCLES_WORKED' | translate }}</div>
+          @if (detailExercise.muscles.length > 0) {
+            <ul class="detail-info-list">
+              @for (m of detailExercise.muscles; track m.name) { <li>{{ m.name }}</li> }
+            </ul>
+          } @else {
+            <span class="hint">—</span>
+          }
+          <div class="detail-section-title" style="margin-top: 1rem">{{ 'WORKOUTS.EQUIPMENTS' | translate }}</div>
+          @if (detailExercise.equipments.length > 0) {
+            <ul class="detail-info-list">
+              @for (eq of detailExercise.equipments; track eq.id) { <li>{{ eq.name }}</li> }
+            </ul>
+          } @else {
+            <span class="hint">—</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

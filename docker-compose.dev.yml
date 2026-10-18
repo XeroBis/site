@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: workout
+      POSTGRES_PASSWORD: workout
+      POSTGRES_DB: workout
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workout"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.backend.dev
+    ports:
+      - "8200:8000"
+    environment:
+      - DATABASE_URL=postgresql://workout:workout@postgres:5432/workout
+      - LOG_LEVEL=DEBUG
+      - REQUIRE_AUTH=false
+      - CORS_ORIGINS=http://localhost:4400
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app          # live source mount
+      - /app/.venv              # isolate container's .venv from host
+
+  frontend:
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.frontend.dev
+    ports:
+      - "4400:4200"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app         # live source mount
+
+volumes:
+  postgres_data:

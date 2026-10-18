@@ -1,0 +1,204 @@
+<div class="page">
+  <div class="page-header">
+    <nav class="workout-subnav">
+      <a routerLink="/dashboard" routerLinkActive="active">{{ 'NAV.DASHBOARD' | translate }}</a>
+      <a routerLink="/workouts" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ 'NAV.SESSIONS' | translate }}</a>
+      <a routerLink="/templates" routerLinkActive="active">{{ 'NAV.TEMPLATES' | translate }}</a>
+      <a routerLink="/circuits" routerLinkActive="active">{{ 'NAV.CIRCUITS' | translate }}</a>
+      <a routerLink="/exercises" routerLinkActive="active">{{ 'NAV.EXERCISES' | translate }}</a>
+      <a routerLink="/equipments" routerLinkActive="active">{{ 'NAV.EQUIPMENTS' | translate }}</a>
+    </nav>
+  </div>
+
+  <div class="workout-toolbar">
+    <div class="workout-toolbar-left"></div>
+    <div class="workout-toolbar-right">
+      <button class="btn btn-primary" (click)="showForm = !showForm">
+        {{ showForm ? ('COMMON.CANCEL' | translate) : ('CIRCUITS.NEW' | translate) }}
+      </button>
+    </div>
+  </div>
+
+  @if (showForm) {
+    <div class="card form-card">
+      <h2>{{ 'CIRCUITS.ADD_TITLE' | translate }}</h2>
+      @if (formLoadError) {
+        <div class="error">{{ formLoadError }}</div>
+      }
+      <div class="form-row">
+        <div class="form-group">
+          <label>{{ 'CIRCUITS.NAME' | translate }}</label>
+          <input [(ngModel)]="newCircuit.name" type="text" class="form-control" [placeholder]="'CIRCUITS.NAME_PLACEHOLDER' | translate" />
+        </div>
+        <div class="form-group">
+          <label>{{ 'WORKOUTS.CIRCUIT_DURATION' | translate }}</label>
+          <input [(ngModel)]="newCircuit.duration_minutes" type="number" min="1" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>{{ 'WORKOUTS.CIRCUIT_ROUNDS' | translate }}</label>
+          <input [(ngModel)]="newCircuit.rounds" type="number" min="1" class="form-control" />
+        </div>
+      </div>
+      <h2>{{ 'WORKOUT_FORM.EXERCISES' | translate }}</h2>
+      @for (row of newCircuit.rows; track row; let i = $index) {
+        <div class="exercise-form-row card inner-card">
+          <div class="row-header">
+            <div class="row-header-left">
+              <span class="row-num">{{ i + 1 }}</span>
+              @if (newCircuit.rows.length > 1) {
+                <div class="row-arrows">
+                  <button (click)="moveFormRowUp(i)" [disabled]="i === 0" class="btn btn-ghost btn-xs">▲</button>
+                  <button (click)="moveFormRowDown(i)" [disabled]="i === newCircuit.rows.length - 1" class="btn btn-ghost btn-xs">▼</button>
+                </div>
+              }
+              @if (formExerciseType(row); as t) {
+                <span class="badge" [class.badge-strength]="t === 'strength'" [class.badge-cardio]="t === 'cardio'">{{ t }}</span>
+              }
+            </div>
+            @if (newCircuit.rows.length > 1) {
+              <button (click)="removeFormRow(i)" class="btn btn-danger btn-sm">{{ 'WORKOUT_FORM.REMOVE' | translate }}</button>
+            }
+          </div>
+          <div class="form-group autocomplete-wrap">
+            <label>{{ 'WORKOUT_FORM.EXERCISE' | translate }}</label>
+            <input [(ngModel)]="row.search"
+                   (input)="row.exercise_id = null; row.dropdownOpen = true"
+                   (focus)="row.dropdownOpen = true"
+                   (keydown.escape)="row.dropdownOpen = false; $any($event.target).blur()"
+                   (blur)="closeDropdown(row)"
+                   type="text" autocomplete="off" class="form-control"
+                   [placeholder]="'WORKOUT_FORM.EXERCISE_SEARCH' | translate" />
+            @if (row.dropdownOpen && filteredExercises(row).length > 0) {
+              <ul class="autocomplete-list">
+                @for (ex of filteredExercises(row); track ex.id) {
+                  <li (mousedown)="selectExercise(row, ex)" class="autocomplete-item">{{ ex.name }}</li>
+                }
+              </ul>
+            }
+          </div>
+          <div class="sets-header">
+            <span class="sets-label">{{ 'WORKOUT_FORM.SETS' | translate }}</span>
+            <button (click)="row.showAllFields = !row.showAllFields" class="btn btn-ghost more-fields-btn">
+              {{ (row.showAllFields ? 'WORKOUTS.FEWER_FIELDS' : 'WORKOUTS.MORE_FIELDS') | translate }}
+            </button>
+          </div>
+          @for (set of row.sets; track set; let si = $index) {
+            <div class="set-row">
+              <span class="set-num">{{ si + 1 }}</span>
+              @if (isFieldVisible(row, 'reps')) {
+                <div class="form-group">
+                  <label>{{ 'WORKOUT_FORM.REPS' | translate }}</label>
+                  <input [(ngModel)]="set.reps" type="number" min="1" class="form-control" />
+                </div>
+              }
+              @if (isFieldVisible(row, 'weight_kg')) {
+                <div class="form-group">
+                  <label>{{ 'WORKOUT_FORM.WEIGHT' | translate }}</label>
+                  <input [(ngModel)]="set.weight_kg" type="number" step="0.5" class="form-control" />
+                </div>
+              }
+              @if (isFieldVisible(row, 'duration_s')) {
+                <div class="form-group">
+                  <label>{{ 'WORKOUT_FORM.DURATION_S' | translate }}</label>
+                  <input [(ngModel)]="set.duration_s" type="number" min="1" class="form-control" />
+                </div>
+              }
+              @if (isFieldVisible(row, 'distance_m')) {
+                <div class="form-group">
+                  <label>{{ 'WORKOUT_FORM.DISTANCE_M' | translate }}</label>
+                  <input [(ngModel)]="set.distance_m" type="number" min="0" class="form-control" />
+                </div>
+              }
+              @if (isFieldVisible(row, 'speed_kmh')) {
+                <div class="form-group">
+                  <label>{{ 'WORKOUT_FORM.SPEED_KMH' | translate }}</label>
+                  <input [(ngModel)]="set.speed_kmh" type="number" min="0" step="0.1" class="form-control" />
+                </div>
+              }
+              @if (isFieldVisible(row, 'difficulty')) {
+                <div class="form-group">
+                  <label>{{ 'WORKOUT_FORM.DIFFICULTY' | translate }}</label>
+                  <input [(ngModel)]="set.difficulty" type="number" min="0" step="0.5" class="form-control" />
+                </div>
+              }
+              @if (row.sets.length > 1) {
+                <button (click)="removeFormSet(row, si)" class="btn btn-danger btn-sm set-remove">×</button>
+              }
+            </div>
+          }
+          <button (click)="addFormSet(row)" class="btn btn-ghost btn-sm add-set-btn">{{ 'WORKOUT_FORM.ADD_SET' | translate }}</button>
+        </div>
+      }
+      <div class="form-actions-row">
+        <button (click)="addFormRow()" class="btn btn-ghost">{{ 'WORKOUT_FORM.ADD_EXERCISE' | translate }}</button>
+      </div>
+      @if (formError) {
+        <div class="error mt">{{ formError }}</div>
+      }
+      <div class="form-actions">
+        <button (click)="saveCircuit()" [disabled]="formSaving" class="btn btn-primary">
+          {{ formSaving ? ('WORKOUT_FORM.SAVING' | translate) : ('CIRCUITS.SAVE_BTN' | translate) }}
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (loading) {
+    <div class="loading">{{ 'COMMON.LOADING' | translate }}</div>
+  }
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (!loading && circuits.length === 0 && !error) {
+    <div class="empty">{{ 'CIRCUITS.EMPTY' | translate }}</div>
+  }
+
+  @for (circuit of circuits; track circuit.id) {
+    <div class="card workout-card">
+      <div class="workout-header">
+        <div class="workout-meta">
+          <span class="workout-date">{{ circuit.name }}</span>
+          <span class="workout-duration">
+            {{ circuit.exercises.length }} {{ 'TEMPLATES.EXERCISES_COUNT' | translate }}
+            @if (circuit.rounds) { · {{ circuit.rounds }} {{ 'WORKOUTS.ROUNDS_LABEL' | translate }} }
+            @if (circuit.duration_minutes) { · {{ circuit.duration_minutes }} min }
+          </span>
+        </div>
+        <div class="workout-actions">
+          @if (confirmDeleteId === circuit.id) {
+            <span class="delete-confirm-label">{{ 'WORKOUTS.DELETE_CONFIRM' | translate }}</span>
+            <button (click)="confirmDelete()" class="btn btn-danger btn-sm">{{ 'WORKOUTS.DELETE_YES' | translate }}</button>
+            <button (click)="confirmDeleteId = null" class="btn btn-ghost btn-sm">{{ 'WORKOUTS.DELETE_NO' | translate }}</button>
+          } @else {
+            <a [routerLink]="['/circuits', circuit.id, 'edit']" class="btn btn-ghost btn-sm">{{ 'WORKOUTS.EDIT' | translate }}</a>
+            <button (click)="delete(circuit.id)" class="btn btn-danger btn-sm">{{ 'WORKOUTS.DELETE' | translate }}</button>
+          }
+        </div>
+      </div>
+      <div class="exercises-list">
+        @for (ex of circuit.exercises; track ex.id) {
+          <div class="exercise-row">
+            <div class="exercise-top">
+              <span class="exercise-name">{{ ex.exercise.name }}</span>
+              <span class="badge" [class.badge-strength]="ex.exercise.type === 'strength'" [class.badge-cardio]="ex.exercise.type === 'cardio'">
+                {{ (ex.exercise.type === 'strength' ? 'EXERCISES.STRENGTH' : 'EXERCISES.CARDIO') | translate }}
+              </span>
+            </div>
+            @for (s of ex.sets; track s; let si = $index) {
+              <div class="set-line">
+                <span class="set-num-label">{{ 'WORKOUTS.SET' | translate }} {{ si + 1 }}</span>
+                <span>
+                  @if (s.reps) { {{ s.reps }} {{ 'WORKOUTS.REPS' | translate }}}
+                  @if (s.weight_kg) { &#64; {{ s.weight_kg }} kg}
+                  @if (s.duration_s) { · {{ s.duration_s }}s}
+                  @if (s.distance_m) { · {{ s.distance_m }}m}
+                </span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

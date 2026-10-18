@@ -1,0 +1,14 @@
+<div class="equipment-selector">
+  @if (loading) {
+    <div class="hint">{{ 'EQUIPMENTS.LOADING' | translate }}</div>
+  }
+  @if (!loading && available.length === 0) {
+    <div class="hint">{{ 'EQUIPMENTS.EMPTY_SHORT' | translate }}</div>
+  }
+  @for (eq of available; track eq.id) {
+    <label class="equipment-checkbox">
+      <input type="checkbox" [checked]="isChecked(eq.name)" (change)="toggle(eq.name)" />
+      <span>{{ eq.name }}</span>
+    </label>
+  }
+</div>

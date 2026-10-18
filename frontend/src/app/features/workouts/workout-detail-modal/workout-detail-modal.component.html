@@ -1,0 +1,93 @@
+<div class="detail-modal-overlay" (click)="closed.emit()">
+  <div class="detail-modal" (click)="$event.stopPropagation()">
+    <button class="detail-modal-close" (click)="closed.emit()">×</button>
+
+    <div class="detail-modal-body">
+      <div class="detail-col detail-col-exercises">
+        <div class="detail-section-title">{{ 'WORKOUT_FORM.EXERCISES' | translate }}</div>
+        <ul class="detail-exercise-list">
+          @for (ex of flatExercises(); track ex.id) {
+            <li class="detail-exercise-item" [class.selected]="isSelected(ex.id)" (click)="toggleExercise(ex.id)">
+              <span class="detail-exercise-check">{{ isSelected(ex.id) ? '✓' : '' }}</span>
+              <span class="detail-exercise-name">{{ ex.exercise.name }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="detail-info-mobile">
+          <div class="detail-section-title">{{ 'WORKOUTS.MUSCLES_WORKED' | translate }}</div>
+          @if (muscleDetails.length > 0) {
+            <ul class="detail-info-list">
+              @for (m of muscleDetails; track m.name) {
+                <li class="detail-muscle-item">
+                  <span class="detail-muscle-name">{{ m.name }}</span>
+                  <span class="detail-muscle-intensities">
+                    @for (ic of m.intensityCounts; track ic.intensity) {
+                      <span class="detail-muscle-group">
+                        <span class="detail-muscle-dots">
+                          @for (dot of dots(ic.intensity); track $index) {
+                            <span class="dot" [class.dot-on]="dot === 1"></span>
+                          }
+                        </span>
+                        @if (ic.count > 1) { <span class="detail-muscle-count">× {{ ic.count }}</span> }
+                      </span>
+                    }
+                  </span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <span class="hint">—</span>
+          }
+          <div class="detail-section-title" style="margin-top: 1rem">{{ 'WORKOUTS.EQUIPMENTS' | translate }}</div>
+          @if (filteredEquipments.length > 0) {
+            <ul class="detail-info-list">
+              @for (eq of filteredEquipments; track eq.id) { <li>{{ eq.name }}</li> }
+            </ul>
+          } @else {
+            <span class="hint">—</span>
+          }
+        </div>
+      </div>
+
+      <div class="detail-col detail-col-svgs">
+        <app-muscle-selector [selectedMuscles]="filteredMuscles" [readonly]="true" [showMuscles]="false"></app-muscle-selector>
+      </div>
+
+      <div class="detail-col detail-col-info">
+        <div class="detail-section-title">{{ 'WORKOUTS.MUSCLES_WORKED' | translate }}</div>
+        @if (muscleDetails.length > 0) {
+          <ul class="detail-info-list">
+            @for (m of muscleDetails; track m.name) {
+              <li class="detail-muscle-item">
+                <span class="detail-muscle-name">{{ m.name }}</span>
+                <span class="detail-muscle-intensities">
+                  @for (ic of m.intensityCounts; track ic.intensity) {
+                    <span class="detail-muscle-group">
+                      <span class="detail-muscle-dots">
+                        @for (dot of dots(ic.intensity); track $index) {
+                          <span class="dot" [class.dot-on]="dot === 1"></span>
+                        }
+                      </span>
+                      @if (ic.count > 1) { <span class="detail-muscle-count">× {{ ic.count }}</span> }
+                    </span>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <span class="hint">—</span>
+        }
+        <div class="detail-section-title" style="margin-top: 1rem">{{ 'WORKOUTS.EQUIPMENTS' | translate }}</div>
+        @if (filteredEquipments.length > 0) {
+          <ul class="detail-info-list">
+            @for (eq of filteredEquipments; track eq.id) { <li>{{ eq.name }}</li> }
+          </ul>
+        } @else {
+          <span class="hint">—</span>
+        }
+      </div>
+    </div>
+  </div>
+</div>

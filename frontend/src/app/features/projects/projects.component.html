@@ -1,0 +1,88 @@
+<div class="page">
+  <div class="page-header">
+    <h1>{{ 'PROJECTS.TITLE' | translate }}</h1>
+  </div>
+
+  <!-- Add project form -->
+  <div class="card form-card">
+    <h2>{{ 'PROJECTS.ADD_TITLE' | translate }}</h2>
+    <div class="form-row">
+      <div class="form-group flex-2">
+        <label>{{ 'PROJECTS.NAME' | translate }}</label>
+        <input [(ngModel)]="newName" type="text" [placeholder]="'PROJECTS.NAME_PLACEHOLDER' | translate" class="form-control" maxlength="100" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{ 'PROJECTS.DESCRIPTION' | translate }}</label>
+      <input [(ngModel)]="newDescription" type="text" [placeholder]="'PROJECTS.DESCRIPTION_PLACEHOLDER' | translate" class="form-control" maxlength="1000" />
+    </div>
+    <div class="form-row">
+      <div class="form-group flex-2">
+        <label>{{ 'PROJECTS.GITHUB' | translate }}</label>
+        <input [(ngModel)]="newGithubLink" type="url" [placeholder]="'PROJECTS.GITHUB_PLACEHOLDER' | translate" class="form-control" />
+      </div>
+      <div class="form-group flex-2">
+        <label>{{ 'PROJECTS.TAGS' | translate }} <span class="hint">{{ 'PROJECTS.TAGS_HINT' | translate }}</span></label>
+        <input [(ngModel)]="newTags" type="text" [placeholder]="'PROJECTS.TAGS_PLACEHOLDER' | translate" class="form-control" />
+      </div>
+    </div>
+    @if (saveError) {
+      <div class="error">{{ saveError }}</div>
+    }
+    @if (saveSuccess) {
+      <div class="success">{{ saveSuccess }}</div>
+    }
+    <button (click)="addProject()" [disabled]="saving" class="btn btn-primary">
+      {{ saving ? ('PROJECTS.SAVING' | translate) : ('PROJECTS.ADD_BTN' | translate) }}
+    </button>
+  </div>
+
+  <!-- Project list -->
+  @if (loading) {
+    <div class="loading">{{ 'PROJECTS.LOADING' | translate }}</div>
+  }
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (!loading && projects.length === 0 && !error) {
+    <div class="empty">
+      {{ 'PROJECTS.EMPTY' | translate }}
+    </div>
+  }
+
+  @if (page > 0 || hasMore) {
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="page === 0" class="btn btn-ghost btn-sm">{{ 'PAGINATION.PREV' | translate }}</button>
+      <span class="pagination-info">{{ 'PAGINATION.PAGE' | translate: { page: page + 1 } }}</span>
+      <button (click)="nextPage()" [disabled]="!hasMore" class="btn btn-ghost btn-sm">{{ 'PAGINATION.NEXT' | translate }}</button>
+    </div>
+  }
+
+  @for (project of projects; track project.id) {
+    <div class="card project-card">
+      <div class="project-header">
+        <span class="project-name">{{ project.name }}</span>
+        <div style="display:flex;align-items:center;gap:.5rem">
+          @if (project.github_link) {
+            <a [href]="project.github_link" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+              {{ 'PROJECTS.GITHUB_LINK' | translate }}
+            </a>
+          }
+          <a [routerLink]="['/projects', project.id, 'edit']" class="btn btn-ghost btn-sm">{{ 'PROJECTS.EDIT' | translate }}</a>
+          <button (click)="delete(project.id)" class="btn btn-danger btn-sm">{{ 'PROJECTS.DELETE' | translate }}</button>
+        </div>
+      </div>
+      @if (project.description) {
+        <p class="project-description">{{ project.description }}</p>
+      }
+      @if (project.tags.length > 0) {
+        <div class="muscle-tags">
+          @for (tag of project.tags; track tag) {
+            <span class="muscle-tag">{{ tag.name }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,214 @@
+<div class="page">
+  <div class="page-header">
+    <nav class="workout-subnav">
+      <a routerLink="/dashboard" routerLinkActive="active">{{ 'NAV.DASHBOARD' | translate }}</a>
+      <a routerLink="/workouts" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ 'NAV.SESSIONS' | translate }}</a>
+      @if (auth.loggedIn()) {
+        <a routerLink="/templates" routerLinkActive="active">{{ 'NAV.TEMPLATES' | translate }}</a>
+        <a routerLink="/circuits" routerLinkActive="active">{{ 'NAV.CIRCUITS' | translate }}</a>
+        <a routerLink="/exercises" routerLinkActive="active">{{ 'NAV.EXERCISES' | translate }}</a>
+        <a routerLink="/equipments" routerLinkActive="active">{{ 'NAV.EQUIPMENTS' | translate }}</a>
+      }
+    </nav>
+  </div>
+
+  <div class="workout-toolbar">
+    <div class="workout-toolbar-left">
+      @if (auth.loggedIn() && users.length > 1) {
+        <div class="toolbar-group">
+          <label class="toolbar-label">{{ 'WORKOUTS.VIEW_USER' | translate }}</label>
+          <select class="filter-select" [(ngModel)]="selectedUserId" (ngModelChange)="onUserFilterChange()">
+            @for (u of users; track u.id) {
+              <option [ngValue]="u.id">{{ u.pseudo }}</option>
+            }
+          </select>
+        </div>
+        <div class="toolbar-divider"></div>
+      }
+      <div class="toolbar-group">
+        <label class="toolbar-label">{{ 'WORKOUTS.GROUP_BY' | translate }}</label>
+        <div class="groupby-toggle">
+          <button class="groupby-btn" [class.active]="isLevelActive('year')" (click)="toggleLevel('year')">{{ 'WORKOUTS.GROUP_YEAR' | translate }}</button>
+          <button class="groupby-btn" [class.active]="isLevelActive('month')" (click)="toggleLevel('month')">{{ 'WORKOUTS.GROUP_MONTH' | translate }}</button>
+          <button class="groupby-btn" [class.active]="isLevelActive('week')" (click)="toggleLevel('week')">{{ 'WORKOUTS.GROUP_WEEK' | translate }}</button>
+        </div>
+      </div>
+    </div>
+    @if (auth.loggedIn()) {
+      <div class="workout-toolbar-right">
+        <a routerLink="/workouts/session" class="btn btn-session">{{ 'WORKOUTS.LIVE' | translate }}</a>
+        <a routerLink="/workouts/new" class="btn btn-primary">{{ 'WORKOUTS.NEW' | translate }}</a>
+      </div>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="loading">{{ 'WORKOUTS.LOADING' | translate }}</div>
+  }
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (!loading && workouts.length === 0 && !error) {
+    <div class="empty">
+      {{ 'WORKOUTS.EMPTY' | translate }}
+      @if (isOwnWorkouts()) {
+        <a routerLink="/add-workout">{{ 'WORKOUTS.ADD_FIRST' | translate }}</a>
+      }
+    </div>
+  }
+
+  @for (row of flatRows; track trackRow(row)) {
+    @if (row.type === 'group') {
+      <button
+        class="group-header"
+        [class.collapsed]="row.collapsed"
+        [attr.data-level]="row.level"
+        (click)="toggleGroup(row.key)"
+      >
+        <span class="group-chevron">{{ row.collapsed ? '▶' : '▼' }}</span>
+        <span class="group-label">{{ row.label }}</span>
+        <span class="group-count">{{ row.count }}</span>
+      </button>
+    } @else {
+      <div class="card workout-card" [id]="'workout-' + row.workout.id">
+        <div class="workout-header">
+          <div class="workout-meta">
+            <span class="workout-date">{{ row.workout.date | date:'dd-MM-yyyy' }}</span>
+            <span class="workout-duration">{{ row.workout.duration_minutes }} min</span>
+          </div>
+          <div class="workout-actions">
+            @if ((workoutMuscles.get(row.workout.id) ?? []).length > 0 || (workoutEquipments.get(row.workout.id) ?? []).length > 0) {
+              <button class="btn btn-ghost btn-sm" (click)="modalWorkout = row.workout">{{ 'WORKOUTS.DETAILS' | translate }}</button>
+            }
+            @if (isOwnWorkouts()) {
+              @if (confirmDeleteId === row.workout.id) {
+                <span class="delete-confirm-label">{{ 'WORKOUTS.DELETE_CONFIRM' | translate }}</span>
+                <button (click)="confirmDelete()" class="btn btn-danger btn-sm">{{ 'WORKOUTS.DELETE_YES' | translate }}</button>
+                <button (click)="confirmDeleteId = null" class="btn btn-ghost btn-sm">{{ 'WORKOUTS.DELETE_NO' | translate }}</button>
+              } @else {
+                <button (click)="saveAsTemplateWorkout = row.workout" class="btn btn-ghost btn-sm">{{ 'WORKOUTS.SAVE_AS_TEMPLATE' | translate }}</button>
+                <a [routerLink]="['/workouts', row.workout.id, 'edit']" class="btn btn-ghost btn-sm">{{ 'WORKOUTS.EDIT' | translate }}</a>
+                <button (click)="delete(row.workout.id)" class="btn btn-danger btn-sm">{{ 'WORKOUTS.DELETE' | translate }}</button>
+              }
+            }
+          </div>
+        </div>
+        <div class="exercises-list">
+          @for (entry of row.workout.exercises; track entry.id) {
+            @if (entry.type === 'circuit') {
+              <div class="circuit-group">
+                <div class="circuit-header">
+                  <span class="badge badge-circuit">{{ 'WORKOUTS.CIRCUIT' | translate }}</span>
+                  @if (entry.name) { <span class="circuit-name">{{ entry.name }}</span> }
+                  @if (entry.duration_minutes) { <span class="circuit-duration">{{ entry.duration_minutes }} min</span> }
+                  @if (entry.rounds) { <span class="circuit-duration">{{ entry.rounds }} {{ 'WORKOUTS.ROUNDS_LABEL' | translate }}</span> }
+                </div>
+                @for (ex of entry.exercises; track ex.id) {
+                  <ng-container [ngTemplateOutlet]="exerciseRow" [ngTemplateOutletContext]="{ $implicit: ex }"></ng-container>
+                }
+              </div>
+            } @else {
+              <ng-container [ngTemplateOutlet]="exerciseRow" [ngTemplateOutletContext]="{ $implicit: entry }"></ng-container>
+            }
+          }
+        </div>
+      </div>
+    }
+  }
+
+  <ng-template #exerciseRow let-ex>
+    <div class="exercise-row">
+      <div class="exercise-top">
+        <button class="btn-link exercise-name" (click)="openHistory(ex.exercise)">{{ ex.exercise.name }}</button>
+        <span class="badge" [class.badge-strength]="ex.exercise.type === 'strength'" [class.badge-cardio]="ex.exercise.type === 'cardio'">
+          {{ (ex.exercise.type === 'strength' ? 'EXERCISES.STRENGTH' : 'EXERCISES.CARDIO') | translate }}
+        </span>
+      </div>
+      @for (s of ex.sets; track s.id; let si = $index) {
+        <div class="set-line">
+          <span class="set-num-label">{{ 'WORKOUTS.SET' | translate }} {{ si + 1 }}</span>
+          <span>
+            @if (s.reps) { {{ s.reps }} {{ 'WORKOUTS.REPS' | translate }}}
+            @if (s.weight_kg) { &#64; {{ s.weight_kg }} kg}
+            @if (s.duration_s) { · {{ s.duration_s | formatDuration }}}
+            @if (s.speed_kmh) { · {{ s.speed_kmh }} km/h}
+            @if (s.difficulty) { · {{ 'WORKOUT_FORM.DIFFICULTY' | translate }} {{ s.difficulty }}}
+            @if (s.distance_m) { · {{ s.distance_m | formatDistance }}}
+          </span>
+        </div>
+      }
+    </div>
+  </ng-template>
+
+  @if (loadingMore) {
+    <div class="loading-more">{{ 'WORKOUTS.LOADING_MORE' | translate }}</div>
+  }
+
+  <div #scrollSentinel class="scroll-sentinel"></div>
+</div>
+
+@if (saveAsTemplateWorkout !== null) {
+  <app-save-as-template-modal
+    [workout]="saveAsTemplateWorkout"
+    (saved)="onTemplateSaved($event)"
+    (closed)="saveAsTemplateWorkout = null">
+  </app-save-as-template-modal>
+}
+
+@if (modalWorkout !== null) {
+  <app-workout-detail-modal
+    [workout]="modalWorkout"
+    (closed)="modalWorkout = null">
+  </app-workout-detail-modal>
+}
+
+@if (historyExercise !== null) {
+  <div class="detail-modal-overlay" (click)="closeHistory()">
+    <div class="detail-modal history-modal" (click)="$event.stopPropagation()">
+      <button class="detail-modal-close" (click)="closeHistory()">×</button>
+      <h2 class="history-modal-title">{{ historyExercise.name }}</h2>
+
+      <div class="history-user-select">
+        <label>{{ 'EXERCISES.HISTORY_USER' | translate }}</label>
+        <select [(ngModel)]="historyUserId" (ngModelChange)="onHistoryUserChange()" class="filter-select">
+          @for (u of historyUsers; track u.id) {
+            <option [ngValue]="u.id">{{ u.pseudo ?? u.id }}</option>
+          }
+        </select>
+      </div>
+
+      @if (historyLoading) {
+        <div class="loading">{{ 'COMMON.LOADING' | translate }}</div>
+      } @else if (historyError) {
+        <div class="error">{{ historyError }}</div>
+      } @else if (historyWorkouts.length === 0) {
+        <div class="empty">{{ 'EXERCISES.HISTORY_EMPTY' | translate }}</div>
+      } @else {
+        <div class="history-list">
+          @for (w of historyWorkouts; track w.id) {
+            <div class="history-entry">
+              <div class="history-date">{{ w.date | date:'dd-MM-yyyy' }}</div>
+              @for (we of flatExercises(w); track we.id) {
+                @if (we.exercise_id === historyExercise.id) {
+                  <ul class="history-sets">
+                    @for (s of we.sets; track s.id; let i = $index) {
+                      <li>{{ 'WORKOUTS.SET' | translate }} {{ i + 1 }}:
+                        @if (s.reps) { {{ s.reps }} {{ 'WORKOUTS.REPS' | translate }}}
+                        @if (s.weight_kg) { × {{ s.weight_kg }} kg}
+                        @if (s.duration_s) { · {{ s.duration_s | formatDuration }}}
+                        @if (s.speed_kmh) { · {{ s.speed_kmh }} km/h}
+                        @if (s.difficulty) { · {{ s.difficulty }}}
+                        @if (s.distance_m) { · {{ s.distance_m | formatDistance }}}
+                      </li>
+                    }
+                  </ul>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+}

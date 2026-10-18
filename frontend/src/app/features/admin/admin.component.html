@@ -1,0 +1,129 @@
+<div class="page">
+  <div class="page-header">
+    <nav class="workout-subnav">
+      <a [class.active]="tab === 'users'" (click)="tab = 'users'">{{ 'ADMIN.USERS' | translate }}</a>
+      <a [class.active]="tab === 'workouts'" (click)="tab = 'workouts'">{{ 'NAV.ADMIN_WORKOUTS' | translate }}</a>
+    </nav>
+  </div>
+
+  @if (tab === 'users') {
+    <div class="card form-card">
+      @if (usersLoading) {
+        <div class="loading-text">{{ 'COMMON.LOADING' | translate }}</div>
+      } @else {
+        <table class="admin-users-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>{{ 'LOGIN.PSEUDO' | translate }}</th>
+              <th>Admin</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of users; track u.id) {
+              <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.pseudo }}</td>
+                <td>{{ u.is_admin ? '✓' : '' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+
+  @if (tab === 'workouts') {
+    <app-import-export-section
+      title="NAV.SESSIONS"
+      [importing]="workoutsImporting"
+      [importResult]="workoutsImportResult"
+      [importError]="workoutsImportError"
+      [importIgnored]="workoutsImportIgnored"
+      ignoredLabelKey="WORKOUTS.IMPORT_IGNORED_LABEL"
+      exportBtnKey="WORKOUTS.EXPORT_BTN"
+      importBtnKey="WORKOUTS.IMPORT_BTN"
+      importingKey="WORKOUTS.IMPORTING"
+      [disableExport]="!selectedWorkoutsUserIds.size"
+      [disableDeleteAll]="!selectedWorkoutsUserIds.size"
+      (exportClicked)="exportWorkouts()"
+      (importFile)="onImportWorkoutsFile($event)"
+      (deleteAllConfirmed)="deleteAllWorkouts()">
+      @if (users.length > 1) {
+        <div class="admin-user-checklist">
+          <label class="admin-check-all">
+            <input type="checkbox" [checked]="allWorkoutsSelected()" (change)="toggleAllWorkoutsUsers()" />
+            {{ 'ADMIN.ALL_USERS' | translate }}
+          </label>
+          @for (u of users; track u.id) {
+            <label class="admin-check-item">
+              <input type="checkbox" [checked]="selectedWorkoutsUserIds.has(u.id)" (change)="toggleWorkoutsUser(u.id)" />
+              {{ u.pseudo }}
+            </label>
+          }
+        </div>
+      }
+    </app-import-export-section>
+
+    <app-import-export-section
+      title="NAV.EXERCISES"
+      [importing]="exercisesImporting"
+      [importResult]="exercisesImportResult"
+      [importError]="exercisesImportError"
+      [importIgnored]="exercisesImportIgnored"
+      ignoredLabelKey="EXERCISES.IMPORT_UPDATED_LABEL"
+      exportBtnKey="EXERCISES.EXPORT_BTN"
+      importBtnKey="EXERCISES.IMPORT_BTN"
+      importingKey="EXERCISES.IMPORTING"
+      (exportClicked)="exportExercises()"
+      (importFile)="onImportExercisesFile($event)"
+      (deleteAllConfirmed)="deleteAllExercises()">
+    </app-import-export-section>
+
+    <app-import-export-section
+      title="NAV.EQUIPMENTS"
+      [importing]="equipmentsImporting"
+      [importResult]="equipmentsImportResult"
+      [importError]="equipmentsImportError"
+      [importIgnored]="equipmentsImportIgnored"
+      ignoredLabelKey="EQUIPMENTS.IMPORT_IGNORED_LABEL"
+      exportBtnKey="EQUIPMENTS.EXPORT_BTN"
+      importBtnKey="EQUIPMENTS.IMPORT_BTN"
+      importingKey="EQUIPMENTS.IMPORTING"
+      (exportClicked)="exportEquipments()"
+      (importFile)="onImportEquipmentsFile($event)"
+      (deleteAllConfirmed)="deleteAllEquipments()">
+    </app-import-export-section>
+
+    <app-import-export-section
+      title="NAV.TEMPLATES"
+      [importing]="templatesImporting"
+      [importResult]="templatesImportResult"
+      [importError]="templatesImportError"
+      [importIgnored]="templatesImportIgnored"
+      ignoredLabelKey="TEMPLATES.IMPORT_IGNORED_LABEL"
+      exportBtnKey="TEMPLATES.EXPORT_BTN"
+      importBtnKey="TEMPLATES.IMPORT_BTN"
+      importingKey="TEMPLATES.IMPORTING"
+      [disableExport]="!selectedTemplatesUserIds.size"
+      [disableDeleteAll]="!selectedTemplatesUserIds.size"
+      (exportClicked)="exportTemplates()"
+      (importFile)="onImportTemplatesFile($event)"
+      (deleteAllConfirmed)="deleteAllTemplates()">
+      @if (users.length > 1) {
+        <div class="admin-user-checklist">
+          <label class="admin-check-all">
+            <input type="checkbox" [checked]="allTemplatesSelected()" (change)="toggleAllTemplatesUsers()" />
+            {{ 'ADMIN.ALL_USERS' | translate }}
+          </label>
+          @for (u of users; track u.id) {
+            <label class="admin-check-item">
+              <input type="checkbox" [checked]="selectedTemplatesUserIds.has(u.id)" (change)="toggleTemplatesUser(u.id)" />
+              {{ u.pseudo }}
+            </label>
+          }
+        </div>
+      }
+    </app-import-export-section>
+  }
+</div>

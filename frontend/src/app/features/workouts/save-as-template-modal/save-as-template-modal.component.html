@@ -1,0 +1,45 @@
+<div class="detail-modal-overlay" (click)="closed.emit()">
+  <div class="detail-modal" (click)="$event.stopPropagation()">
+    <button class="detail-modal-close" (click)="closed.emit()">×</button>
+    <div class="detail-modal-body">
+      <h3>{{ 'WORKOUTS.SAVE_AS_TEMPLATE_TITLE' | translate }}</h3>
+
+      @if (templates.length > 0) {
+        <div class="mode-toggle groupby-toggle">
+          <button class="groupby-btn" [class.active]="mode === 'create'" (click)="mode = 'create'; error = ''">
+            {{ 'WORKOUTS.TEMPLATE_MODE_CREATE' | translate }}
+          </button>
+          <button class="groupby-btn" [class.active]="mode === 'replace'" (click)="mode = 'replace'; error = ''">
+            {{ 'WORKOUTS.TEMPLATE_MODE_REPLACE' | translate }}
+          </button>
+        </div>
+      }
+
+      @if (mode === 'create') {
+        <div class="form-group">
+          <label>{{ 'TEMPLATES.NAME' | translate }}</label>
+          <input [(ngModel)]="name" type="text" class="form-control" [placeholder]="'TEMPLATES.NAME_PLACEHOLDER' | translate" />
+        </div>
+      } @else {
+        <div class="form-group">
+          <label>{{ 'WORKOUTS.TEMPLATE_REPLACE_SELECT' | translate }}</label>
+          <select class="form-control" [(ngModel)]="selectedTemplateId">
+            <option [ngValue]="null">{{ 'WORKOUT_FORM.TEMPLATE_NONE' | translate }}</option>
+            @for (t of templates; track t.id) {
+              <option [ngValue]="t.id">{{ t.name }}</option>
+            }
+          </select>
+        </div>
+      }
+
+      @if (error) {
+        <div class="error mt">{{ error }}</div>
+      }
+      <div class="form-actions">
+        <button (click)="confirm()" [disabled]="!canConfirm" class="btn btn-primary">
+          {{ saving ? ('WORKOUT_FORM.SAVING' | translate) : ('TEMPLATES.SAVE_BTN' | translate) }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

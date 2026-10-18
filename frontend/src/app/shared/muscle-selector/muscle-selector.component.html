@@ -1,0 +1,84 @@
+<div class="muscle-selector" [class.compact]="compact" [class.readonly]="readonly" [class.expandable]="expandable" [class.has-details]="hasMuscleExercises">
+  @if (expandable) {
+    <button class="muscle-expand-btn" (click)="openModal()">
+      {{ 'MUSCLE_SELECTOR.VIEW_MUSCLES' | translate }}
+    </button>
+  }
+
+  @if (!expandable) {
+    <div class="svgs-panel"
+         (click)="onSvgClick($event)"
+         (mouseover)="onSvgMouseOver($event)"
+         (mousemove)="onSvgMouseMove($event)"
+         (mouseleave)="onSvgMouseLeave()">
+      <div #frontRef class="svg-wrap" [innerHTML]="frontSvg"></div>
+      <div #backRef class="svg-wrap" [innerHTML]="backSvg"></div>
+    </div>
+  }
+
+  @if (readonly && hasMuscleExercises && hoveredMuscle) {
+    <div class="muscle-hover-tooltip" [style.left.px]="isMobile ? tooltipX : tooltipX + 14" [style.top.px]="isMobile ? tooltipY : tooltipY + 14">
+      @for (m of selectedMuscles; track m) {
+        @if (m.name === hoveredMuscle) {
+          <span class="muscle-tag-header">
+            {{ m.name }}
+            <span class="intensity-dots">
+              @for (d of dots(m.intensity); track $index) {
+                <span class="dot" [class.dot-on]="d === 1"></span>
+              }
+            </span>
+          </span>
+          @if (muscleExercises[m.name]?.length) {
+            <span class="muscle-exercise-list" style="margin-top:.35rem">
+              @for (ex of muscleExercises[m.name]; track ex.name) {
+                <span class="muscle-exercise-item">{{ ex.name }} × {{ ex.count }}</span>
+              }
+            </span>
+          }
+        }
+      }
+    </div>
+  }
+
+  @if (!readonly || showMuscles) {
+    <div class="muscles-selected-panel">
+      @if (!readonly) {
+        <div class="muscles-selected-label">{{ 'MUSCLE_SELECTOR.SELECTED' | translate }}</div>
+      }
+      @if (selectedMuscles.length > 0) {
+        <div class="muscles-selected-tags">
+          @for (m of selectedMuscles; track m) {
+            <span
+              class="muscle-tag selected-muscle-tag"
+              [style.cursor]="!readonly ? 'pointer' : 'default'"
+              (click)="!readonly ? deselect(m.name) : null">
+              <span class="muscle-tag-header">
+                {{ m.name }}
+                <span class="intensity-dots">
+                  @for (d of dots(m.intensity); track $index) {
+                    <span class="dot" [class.dot-on]="d === 1"></span>
+                  }
+                </span>
+              </span>
+            </span>
+          }
+        </div>
+      } @else {
+        @if (!readonly) {
+          <span class="hint muscles-hint" style="white-space: pre-line">{{ 'MUSCLE_SELECTOR.HINT' | translate }}</span>
+        }
+      }
+    </div>
+  }
+</div>
+
+@if (showModal) {
+  <div class="muscle-modal-overlay" (click)="closeModal()">
+    <div class="muscle-modal" (click)="$event.stopPropagation()">
+      <div class="svgs-panel">
+        <div #frontModalRef class="svg-wrap" [innerHTML]="frontSvg"></div>
+        <div #backModalRef class="svg-wrap" [innerHTML]="backSvg"></div>
+      </div>
+    </div>
+  </div>
+}

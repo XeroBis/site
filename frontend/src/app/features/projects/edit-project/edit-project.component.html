@@ -1,0 +1,44 @@
+<div class="page">
+  <div class="page-header">
+    <h1>{{ 'EDIT_PROJECT.TITLE' | translate }}</h1>
+    <a routerLink="/projects" class="btn btn-ghost">{{ 'EDIT_PROJECT.CANCEL' | translate }}</a>
+  </div>
+
+  @if (loading) {
+    <div class="loading">{{ 'EDIT_PROJECT.LOADING' | translate }}</div>
+  }
+  @if (loadError) {
+    <div class="error">{{ loadError }}</div>
+  }
+
+  @if (!loading && !loadError) {
+    <div class="card form-card">
+      <div class="form-group">
+        <label>{{ 'PROJECTS.NAME' | translate }}</label>
+        <input [(ngModel)]="name" type="text" class="form-control" maxlength="100" />
+      </div>
+      <div class="form-group">
+        <label>{{ 'PROJECTS.DESCRIPTION' | translate }}</label>
+        <input [(ngModel)]="description" type="text" class="form-control" maxlength="1000" />
+      </div>
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label>{{ 'PROJECTS.GITHUB' | translate }}</label>
+          <input [(ngModel)]="githubLink" type="url" class="form-control" />
+        </div>
+        <div class="form-group flex-2">
+          <label>{{ 'PROJECTS.TAGS' | translate }} <span class="hint">{{ 'PROJECTS.TAGS_HINT' | translate }}</span></label>
+          <input [(ngModel)]="tags" type="text" class="form-control" />
+        </div>
+      </div>
+      @if (saveError) {
+        <div class="error">{{ saveError }}</div>
+      }
+      <div class="form-actions">
+        <button (click)="save()" [disabled]="saving" class="btn btn-primary">
+          {{ saving ? ('EDIT_PROJECT.SAVING' | translate) : ('EDIT_PROJECT.SAVE_BTN' | translate) }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

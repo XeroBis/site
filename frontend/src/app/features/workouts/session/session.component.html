@@ -1,0 +1,408 @@
+<div class="page">
+
+  @if (loading) {
+    <div class="session-loading">{{ 'SESSION.LOADING' | translate }}</div>
+  }
+
+  <!-- ── Start screen ── -->
+  @if (!loading && !session) {
+    <div class="session-start-page">
+      <div class="session-start-header">
+        <a routerLink="/workouts" class="btn btn-ghost btn-sm">← {{ 'SESSION.BACK' | translate }}</a>
+        <h1>{{ 'SESSION.START_HEADING' | translate }}</h1>
+      </div>
+
+      @if (templates.length === 0) {
+        <p class="session-no-templates">
+          {{ 'SESSION.NO_TEMPLATES' | translate }}
+          <a routerLink="/templates">{{ 'SESSION.CREATE_TEMPLATE' | translate }}</a>
+        </p>
+      } @else {
+        <div class="template-grid">
+          @for (t of templates; track t.id) {
+            <button
+              class="template-card"
+              [class.selected]="startTemplateId === t.id"
+              (click)="startTemplateId = t.id"
+            >
+              <span class="template-name">{{ t.name }}</span>
+              <span class="template-meta">{{ t.exercises.length }} {{ 'SESSION.EXERCISES' | translate }}</span>
+            </button>
+          }
+        </div>
+      }
+
+      @if (startError) {
+        <div class="error">{{ startError }}</div>
+      }
+
+      <div class="session-start-actions">
+        <button
+          class="btn btn-primary btn-lg"
+          (click)="startSession()"
+          [disabled]="starting || (templates.length > 0 && !startTemplateId)"
+        >
+          {{ starting ? ('SESSION.STARTING' | translate) : ('SESSION.START_BTN' | translate) }}
+        </button>
+        @if (templates.length > 0) {
+          <button class="btn btn-ghost btn-sm" (click)="startTemplateId = null; startSession()" [disabled]="starting">
+            {{ 'SESSION.START_BLANK' | translate }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ── Active session ── -->
+  @if (session) {
+    <!-- Header bar -->
+    <div class="session-topbar">
+      <div class="session-elapsed">{{ formatElapsed(elapsedSeconds) }}</div>
+      <div class="session-controls">
+        @if (!confirmDiscard) {
+          <button class="btn btn-ghost" (click)="confirmDiscard = true">{{ 'SESSION.DISCARD' | translate }}</button>
+        } @else {
+          <span class="discard-confirm-label">{{ 'SESSION.DISCARD_CONFIRM' | translate }}</span>
+          <button class="btn btn-danger btn-sm" (click)="discardSession()" [disabled]="discarding">{{ 'SESSION.DISCARD_YES' | translate }}</button>
+          <button class="btn btn-ghost btn-sm" (click)="confirmDiscard = false; confirmFinish = false">{{ 'SESSION.DISCARD_NO' | translate }}</button>
+        }
+        @if (!confirmFinish) {
+          <button class="btn btn-session" (click)="confirmFinish = true">
+            {{ 'SESSION.FINISH' | translate }}
+          </button>
+        } @else {
+          <span class="discard-confirm-label">{{ 'SESSION.FINISH_CONFIRM' | translate }}</span>
+          <button class="btn btn-session" (click)="finishSession()" [disabled]="finishing">{{ finishing ? ('SESSION.FINISHING' | translate) : ('SESSION.FINISH_YES' | translate) }}</button>
+          <button class="btn btn-ghost btn-sm" (click)="confirmFinish = false">{{ 'SESSION.DISCARD_NO' | translate }}</button>
+        }
+      </div>
+    </div>
+
+    <!-- Rest timer -->
+    @if (restCountdown > 0) {
+      <div class="rest-banner">
+        <span class="rest-label">{{ 'SESSION.REST' | translate }}</span>
+        <span class="rest-countdown">{{ restCountdown }}s</span>
+        <div class="rest-bar-wrap">
+          <div class="rest-bar" [style.width.%]="(restCountdown / restDuration) * 100"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" (click)="skipRest()">{{ 'SESSION.SKIP_REST' | translate }}</button>
+      </div>
+    }
+
+    @if (error) {
+      <div class="error session-error">{{ error }}</div>
+    }
+
+    @if (allDone) {
+      <div class="all-done-banner">
+        🎉 {{ 'SESSION.ALL_DONE' | translate }}
+        <button class="btn btn-primary" (click)="finishSession()" [disabled]="finishing">
+          {{ 'SESSION.FINISH' | translate }}
+        </button>
+      </div>
+    }
+
+    <div class="session-body">
+
+      <!-- ── Active entry (large) ── -->
+      @if (activeEntry; as entry) {
+        <div class="exercise-active-card card">
+          @if (entry.type === 'circuit') {
+            <div class="circuit-round-header">
+              <div class="circuit-round-title">
+                <span class="badge badge-circuit">{{ 'WORKOUTS.CIRCUIT' | translate }}</span>
+                @if (entry.name) { <span class="ex-active-name">{{ entry.name }}</span> }
+                @if (entry.duration_minutes) { <span class="circuit-duration">{{ entry.duration_minutes }} min</span> }
+                <span class="round-counter">
+                  {{ 'SESSION.ROUND' | translate }} {{ circuitRoundsCompleted(entry) + 1 }}@if (entry.rounds) { / {{ entry.rounds }}}
+                </span>
+              </div>
+              <button class="btn btn-ghost btn-xs remove-ex-btn" (click)="removeCircuit(entry.id)" title="{{ 'WORKOUTS.REMOVE_CIRCUIT' | translate }}">✕</button>
+            </div>
+
+            @if (currentMember(entry); as member) {
+              <div class="circuit-current-member">
+                <span class="circuit-member-name">{{ member.exercise.name }}</span>
+
+                <div class="round-input-row">
+                  @if (isFieldVisible(member, 'reps')) {
+                    <div class="round-input-field">
+                      <label>{{ 'SESSION.REPS' | translate }}</label>
+                      <input type="number" min="1" [value]="getRoundInput(member, 'reps')"
+                        (change)="editRoundInput(member, 'reps', $any($event.target).value ? +$any($event.target).value : null)" />
+                    </div>
+                  }
+                  @if (isFieldVisible(member, 'weight_kg')) {
+                    <div class="round-input-field">
+                      <label>{{ 'SESSION.WEIGHT_KG' | translate }}</label>
+                      <input type="number" step="0.5" [value]="getRoundInput(member, 'weight_kg')"
+                        (change)="editRoundInput(member, 'weight_kg', $any($event.target).value ? +$any($event.target).value : null)" />
+                    </div>
+                  }
+                  @if (isFieldVisible(member, 'duration_s')) {
+                    <div class="round-input-field">
+                      <label>{{ 'WORKOUT_FORM.DURATION_S' | translate }}</label>
+                      <input type="number" min="1" [value]="getRoundInput(member, 'duration_s')"
+                        (change)="editRoundInput(member, 'duration_s', $any($event.target).value ? +$any($event.target).value : null)" />
+                    </div>
+                  }
+                  @if (isFieldVisible(member, 'distance_m')) {
+                    <div class="round-input-field">
+                      <label>{{ 'WORKOUT_FORM.DISTANCE_M' | translate }}</label>
+                      <input type="number" min="0" [value]="getRoundInput(member, 'distance_m')"
+                        (change)="editRoundInput(member, 'distance_m', $any($event.target).value ? +$any($event.target).value : null)" />
+                    </div>
+                  }
+                  @if (isFieldVisible(member, 'speed_kmh')) {
+                    <div class="round-input-field">
+                      <label>{{ 'WORKOUT_FORM.SPEED_KMH' | translate }}</label>
+                      <input type="number" min="0" step="0.1" [value]="getRoundInput(member, 'speed_kmh')"
+                        (change)="editRoundInput(member, 'speed_kmh', $any($event.target).value ? +$any($event.target).value : null)" />
+                    </div>
+                  }
+                  @if (isFieldVisible(member, 'difficulty')) {
+                    <div class="round-input-field">
+                      <label>{{ 'WORKOUT_FORM.DIFFICULTY' | translate }}</label>
+                      <input type="number" min="0" step="0.5" [value]="getRoundInput(member, 'difficulty')"
+                        (change)="editRoundInput(member, 'difficulty', $any($event.target).value ? +$any($event.target).value : null)" />
+                    </div>
+                  }
+                </div>
+
+                <button class="btn btn-ghost more-fields-btn more-fields-btn-lg" (click)="toggleFields(member.id)">
+                  {{ (expandedFields.has(member.id) ? 'WORKOUTS.FEWER_FIELDS' : 'WORKOUTS.MORE_FIELDS') | translate }}
+                </button>
+
+                <button class="round-done-btn" [disabled]="roundSaving.has(entry.id)" (click)="logRoundAndAdvance(entry, member)">
+                  {{ roundSaving.has(entry.id) ? ('SESSION.SAVING' | translate) : ('SESSION.ROUND_DONE_NEXT' | translate) }}
+                </button>
+
+                @if (member.sets.length > 0) {
+                  <div class="circuit-history">
+                    {{ 'SESSION.ROUNDS_LOGGED' | translate }}:
+                    @for (s of member.sets; track s.id; let last = $last) {
+                      {{ s.reps ?? (s.duration_s ? (s.duration_s + 's') : '—') }}@if (!last) {, }
+                    }
+                  </div>
+                }
+              </div>
+
+              <div class="round-pips">
+                @for (m of entry.exercises; track m.id; let i = $index) {
+                  <button class="round-pip" [class.active]="isCurrentMember(entry, m)" (click)="jumpToMember(entry, i)">
+                    {{ m.exercise.name }} <span class="round-pip-count">{{ m.sets.length }}</span>
+                  </button>
+                }
+              </div>
+            }
+
+            <div class="circuit-actions-row">
+              <button class="btn btn-ghost btn-sm" (click)="openPicker(entry.id)">{{ 'SESSION.ADD_EXERCISE' | translate }}</button>
+            </div>
+          } @else {
+            <ng-container [ngTemplateOutlet]="exerciseSetTable" [ngTemplateOutletContext]="{ $implicit: entry, entry: entry, circuitId: null }"></ng-container>
+          }
+        </div>
+      }
+
+      <!-- ── Other entries (mini) ── -->
+      @if (otherEntries.length > 0) {
+        <div class="exercises-mini-list">
+          @for (entry of otherEntries; track entry.id) {
+            @if (entry.type === 'circuit') {
+              <div class="exercise-mini-card" [class.ex-done]="isEntryDone(entry)" (click)="focusEntry(entry)">
+                <div class="mini-left">
+                  @if (isEntryDone(entry)) { <span class="mini-done-icon">✓</span> }
+                  <span class="badge badge-sm badge-circuit">{{ 'WORKOUTS.CIRCUIT' | translate }}</span>
+                  <span class="mini-name">{{ entry.name || ('WORKOUTS.CIRCUIT' | translate) }}</span>
+                </div>
+                <div class="mini-right">
+                  <span class="mini-progress">{{ 'SESSION.ROUND' | translate }} {{ circuitRoundsCompleted(entry) + 1 }}@if (entry.rounds) { / {{ entry.rounds }}}</span>
+                  <button class="btn btn-ghost btn-xs remove-ex-btn" (click)="removeCircuit(entry.id); $event.stopPropagation()">✕</button>
+                </div>
+              </div>
+            } @else {
+              <div class="exercise-mini-card" [class.ex-done]="isExerciseDone(entry)" (click)="focusEntry(entry)">
+                <div class="mini-left">
+                  @if (isExerciseDone(entry)) { <span class="mini-done-icon">✓</span> }
+                  <span class="mini-name">{{ entry.exercise.name }}</span>
+                  <span class="badge badge-sm" [class.badge-strength]="entry.exercise.type === 'strength'" [class.badge-cardio]="entry.exercise.type === 'cardio'">{{ entry.exercise.type }}</span>
+                </div>
+                <div class="mini-right">
+                  <span class="mini-progress" [class.done]="isExerciseDone(entry)">{{ doneSetCount(entry) }}/{{ entry.sets.length }}</span>
+                  <button class="btn btn-ghost btn-xs remove-ex-btn" (click)="removeExercise(entry.id); $event.stopPropagation()">✕</button>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <!-- ── Add exercise / circuit ── -->
+      @if (!showPicker && !showCircuitForm) {
+        <div class="form-actions-row">
+          <button class="btn btn-ghost session-add-ex-btn" (click)="openPicker(null)">{{ 'SESSION.ADD_EXERCISE' | translate }}</button>
+          <button class="btn btn-ghost session-add-ex-btn" (click)="startCircuitForm()">{{ 'WORKOUTS.ADD_CIRCUIT' | translate }}</button>
+        </div>
+      } @else if (showCircuitForm) {
+        <div class="card exercise-picker-card">
+          <div class="picker-header">
+            <span>{{ 'WORKOUTS.ADD_CIRCUIT' | translate }}</span>
+            <button class="btn btn-ghost btn-sm" (click)="showCircuitForm = false">✕</button>
+          </div>
+          @if (savedCircuits.length > 0) {
+            <div class="form-group autocomplete-wrap insert-circuit-wrap">
+              <input [(ngModel)]="insertCircuitSearch"
+                     (focus)="insertCircuitDropdownOpen = true"
+                     (keydown.escape)="insertCircuitDropdownOpen = false; $any($event.target).blur()"
+                     (blur)="closeInsertCircuitDropdown()"
+                     type="text" autocomplete="off" class="form-control"
+                     [disabled]="insertingCircuit"
+                     [placeholder]="'WORKOUTS.INSERT_CIRCUIT' | translate" />
+              @if (insertCircuitDropdownOpen && filteredSavedCircuits().length > 0) {
+                <ul class="autocomplete-list">
+                  @for (c of filteredSavedCircuits(); track c.id) {
+                    <li (mousedown)="insertSavedCircuit(c)" class="autocomplete-item">{{ c.name }}</li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+          <div class="form-group">
+            <label>{{ 'WORKOUTS.CIRCUIT_NAME' | translate }}</label>
+            <input type="text" class="form-control" [(ngModel)]="newCircuitName" />
+          </div>
+          <div class="form-group">
+            <label>{{ 'WORKOUTS.CIRCUIT_DURATION' | translate }}</label>
+            <input type="number" min="1" class="form-control" [(ngModel)]="newCircuitDuration" />
+          </div>
+          <div class="form-group">
+            <label>{{ 'WORKOUTS.CIRCUIT_ROUNDS' | translate }}</label>
+            <input type="number" min="1" class="form-control" [(ngModel)]="newCircuitRounds" />
+          </div>
+          <button class="btn btn-primary btn-sm" (click)="createCircuit()">{{ 'WORKOUTS.ADD_CIRCUIT' | translate }}</button>
+        </div>
+      } @else {
+        <div class="card exercise-picker-card">
+          <div class="picker-header">
+            <span>{{ 'SESSION.PICK_EXERCISE' | translate }}</span>
+            <button class="btn btn-ghost btn-sm" (click)="showPicker = false; exerciseSearch = ''; pickerCircuitId = null">✕</button>
+          </div>
+          <input type="text" class="form-control" [(ngModel)]="exerciseSearch"
+                 [placeholder]="'WORKOUT_FORM.EXERCISE_SEARCH' | translate" />
+          <ul class="picker-list">
+            @for (ex of filteredExercises; track ex.id) {
+              <li class="picker-item" (click)="addExercise(ex)">
+                <span>{{ ex.name }}</span>
+                <span class="badge" [class.badge-strength]="ex.type === 'strength'" [class.badge-cardio]="ex.type === 'cardio'">{{ ex.type }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<ng-template #exerciseSetTable let-ex let-entry="entry" let-circuitId="circuitId">
+  <div class="exercise-set-block">
+    <div class="ex-active-header">
+      <div class="ex-active-title">
+        <span class="ex-active-name">{{ ex.exercise.name }}</span>
+        <span class="badge" [class.badge-strength]="ex.exercise.type === 'strength'" [class.badge-cardio]="ex.exercise.type === 'cardio'">{{ ex.exercise.type }}</span>
+      </div>
+      <div class="ex-active-actions">
+        <button class="btn btn-ghost more-fields-btn more-fields-btn-lg" (click)="toggleFields(ex.id)">
+          {{ (expandedFields.has(ex.id) ? 'WORKOUTS.FEWER_FIELDS' : 'WORKOUTS.MORE_FIELDS') | translate }}
+        </button>
+        <button class="btn btn-ghost btn-xs remove-ex-btn" (click)="removeExercise(ex.id, circuitId)" title="{{ 'SESSION.REMOVE_EXERCISE' | translate }}">✕</button>
+      </div>
+    </div>
+
+    <div class="sets-table">
+      <div class="sets-table-head">
+        <span class="set-col set-num-col">{{ 'SESSION.SET' | translate }}</span>
+        @if (isFieldVisible(ex, 'reps')) { <span class="set-col">{{ 'SESSION.REPS' | translate }}</span> }
+        @if (isFieldVisible(ex, 'weight_kg')) { <span class="set-col">{{ 'SESSION.WEIGHT_KG' | translate }}</span> }
+        @if (isFieldVisible(ex, 'duration_s')) { <span class="set-col">{{ 'WORKOUT_FORM.DURATION_S' | translate }}</span> }
+        @if (isFieldVisible(ex, 'distance_m')) { <span class="set-col">{{ 'WORKOUT_FORM.DISTANCE_M' | translate }}</span> }
+        @if (isFieldVisible(ex, 'speed_kmh')) { <span class="set-col">{{ 'WORKOUT_FORM.SPEED_KMH' | translate }}</span> }
+        @if (isFieldVisible(ex, 'difficulty')) { <span class="set-col">{{ 'WORKOUT_FORM.DIFFICULTY' | translate }}</span> }
+        <span class="set-col set-check-col"></span>
+        <span class="set-col set-remove-col"></span>
+      </div>
+      @for (set of ex.sets; track set.id; let i = $index) {
+        <div class="set-table-row" [class.set-done]="checkedSets.has(set.id)">
+          <span class="set-col set-num-col set-num">{{ i + 1 }}</span>
+          @if (checkedSets.has(set.id)) {
+            @if (isFieldVisible(ex, 'reps')) {
+              <span class="set-col"><input type="number" min="1" class="set-input" [value]="getEdit(set.id, 'reps')"
+                (change)="editCheckedSet(ex, set, 'reps', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'weight_kg')) {
+              <span class="set-col"><input type="number" step="0.5" class="set-input" [value]="getEdit(set.id, 'weight_kg')"
+                (change)="editCheckedSet(ex, set, 'weight_kg', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'duration_s')) {
+              <span class="set-col"><input type="number" min="1" class="set-input" [value]="getEdit(set.id, 'duration_s')"
+                (change)="editCheckedSet(ex, set, 'duration_s', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'distance_m')) {
+              <span class="set-col"><input type="number" min="0" class="set-input" [value]="getEdit(set.id, 'distance_m')"
+                (change)="editCheckedSet(ex, set, 'distance_m', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'speed_kmh')) {
+              <span class="set-col"><input type="number" min="0" step="0.1" class="set-input" [value]="getEdit(set.id, 'speed_kmh')"
+                (change)="editCheckedSet(ex, set, 'speed_kmh', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'difficulty')) {
+              <span class="set-col"><input type="number" min="0" step="0.5" class="set-input" [value]="getEdit(set.id, 'difficulty')"
+                (change)="editCheckedSet(ex, set, 'difficulty', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            <span class="set-col set-check-col">
+              <button class="set-check-btn set-check-done" [class.saving]="savingSet.has(set.id)" (click)="uncheckSet(set.id)">{{ savingSet.has(set.id) ? '…' : '✓' }}</button>
+            </span>
+          } @else {
+            @if (isFieldVisible(ex, 'reps')) {
+              <span class="set-col"><input type="number" min="1" class="set-input" [value]="getEdit(set.id, 'reps')"
+                (change)="editSet(set.id, 'reps', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'weight_kg')) {
+              <span class="set-col"><input type="number" step="0.5" class="set-input" [value]="getEdit(set.id, 'weight_kg')"
+                (change)="editSet(set.id, 'weight_kg', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'duration_s')) {
+              <span class="set-col"><input type="number" min="1" class="set-input" [value]="getEdit(set.id, 'duration_s')"
+                (change)="editSet(set.id, 'duration_s', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'distance_m')) {
+              <span class="set-col"><input type="number" min="0" class="set-input" [value]="getEdit(set.id, 'distance_m')"
+                (change)="editSet(set.id, 'distance_m', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'speed_kmh')) {
+              <span class="set-col"><input type="number" min="0" step="0.1" class="set-input" [value]="getEdit(set.id, 'speed_kmh')"
+                (change)="editSet(set.id, 'speed_kmh', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            @if (isFieldVisible(ex, 'difficulty')) {
+              <span class="set-col"><input type="number" min="0" step="0.5" class="set-input" [value]="getEdit(set.id, 'difficulty')"
+                (change)="editSet(set.id, 'difficulty', $any($event.target).value ? +$any($event.target).value : null)" /></span>
+            }
+            <span class="set-col set-check-col">
+              <button
+                class="set-check-btn"
+                [class.saving]="savingSet.has(set.id)"
+                (click)="checkSet(entry, ex, set)"
+                [disabled]="savingSet.has(set.id)"
+              >{{ savingSet.has(set.id) ? '…' : '✓' }}</button>
+            </span>
+          }
+          <span class="set-col set-remove-col">
+            <button class="set-remove-btn" (click)="removeSet(ex, set.id)">×</button>
+          </span>
+        </div>
+      }
+    </div>
+    <button class="btn btn-ghost btn-sm add-set-btn" (click)="addExtraSet(ex)">{{ 'SESSION.ADD_SET' | translate }}</button>
+  </div>
+</ng-template>

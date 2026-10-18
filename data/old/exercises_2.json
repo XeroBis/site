@@ -1,0 +1,2079 @@
+[
+  {
+    "name": "Assisted chin-ups 28 kg",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      }
+    ],
+    "equipments": []
+  },
+  {
+    "name": "Barbell Squat",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Calves",
+        "intensity": 2
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Lower back",
+        "intensity": 1
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Barbell curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Barbell curl"
+    ]
+  },
+  {
+    "name": "Barbell hip thrust",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 2
+      },
+      {
+        "name": "Glutes",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bench",
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Barbell overhead press",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Barbell triceps extension",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Barbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Bench press",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 1
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Barbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Bent over row",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Bike",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 2
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bike"
+    ]
+  },
+  {
+    "name": "Box jump",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Calves",
+        "intensity": 2
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Plyo Box"
+    ]
+  },
+  {
+    "name": "Bulgarian squats",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight",
+      "Dumbbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Cable Hip Abduction",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 1
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 1
+      },
+      {
+        "name": "Glutes",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Kickback",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Lateral Raises",
+    "type": "strength",
+    "muscles": [],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Leg curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Pull Through",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 1
+      },
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Lower back",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Rope Hammer Curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Rope Pushdown",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 3
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable Row",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Lower back",
+        "intensity": 3
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 3
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Traps",
+        "intensity": 3
+      },
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable bent over bar pullover",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Traps middle",
+        "intensity": 3
+      },
+      {
+        "name": "Lower back",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Cable hammer curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 3
+      },
+      {
+        "name": "Forearms",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Calf raises",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Calves",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Chest press",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": []
+  },
+  {
+    "name": "Chin-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Pull-up Bar"
+    ]
+  },
+  {
+    "name": "Chin-ups elastic 15kg",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Resistance Bands",
+      "Pull-up Bar"
+    ]
+  },
+  {
+    "name": "Climbing",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 1
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      },
+      {
+        "name": "Forearms",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Climbmill",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Glutes",
+        "intensity": 1
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Stair Climber"
+    ]
+  },
+  {
+    "name": "Curl Hammer Dumbbell",
+    "type": "strength",
+    "muscles": [],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Curl elastic",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Resistance Bands"
+    ]
+  },
+  {
+    "name": "Curl hammer dumbbell cross body",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Deadlift",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Lower back",
+        "intensity": 3
+      },
+      {
+        "name": "Lats",
+        "intensity": 1
+      },
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Decline push-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Diamond Push-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 3
+      },
+      {
+        "name": "Chest",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Dips",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 3
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Lats",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dip Station"
+    ]
+  },
+  {
+    "name": "Donkey kick",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Lower back",
+        "intensity": 1
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      }
+    ],
+    "equipments": []
+  },
+  {
+    "name": "Dumbbel alternating curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell Alternating Spider Curls",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Dumbbell Glute Bridge",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 1
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell Goblet Squat",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell Single Arm Spider Curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bench",
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell hammer curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell incline chest",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Dumbbell lunges",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell pullover",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Chest",
+        "intensity": 2
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Dumbbell row unilateral",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell shoulder",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell side lateral",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Traps",
+        "intensity": 1
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell skull crusher",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bench",
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbbell squats",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbell Bench Press",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 1
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Dumbell Shoulder shrug",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Traps",
+        "intensity": 3
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Dumbell bench overhead press",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell",
+      "Bench"
+    ]
+  },
+  {
+    "name": "Dumbell curl concentration",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Elastic pull",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Resistance Bands"
+    ]
+  },
+  {
+    "name": "Face pull",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Traps",
+        "intensity": 1
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Forward Lunges",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Front Raise",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Traps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Hamstring Curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Leg Curl Machine"
+    ]
+  },
+  {
+    "name": "Hip thrust unilateral",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 1
+      },
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Bench",
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Knee Pushups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 1
+      }
+    ],
+    "equipments": []
+  },
+  {
+    "name": "Lat pulldown",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      }
+    ],
+    "equipments": []
+  },
+  {
+    "name": "Lateral leg raises",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Glutes",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Leg Press",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Leg Press Machine"
+    ]
+  },
+  {
+    "name": "Machine Pulldown",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Cable Machine"
+    ]
+  },
+  {
+    "name": "Outer thigh machine",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Quads",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Hip Abductor Machine"
+    ]
+  },
+  {
+    "name": "Pike push-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Plank",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Lower back",
+        "intensity": 2
+      },
+      {
+        "name": "Glutes",
+        "intensity": 1
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Pull inverted row",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Pull over barbell",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Chest",
+        "intensity": 2
+      },
+      {
+        "name": "Triceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Bench",
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Pull up/Dips max",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 3
+      },
+      {
+        "name": "Chest",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dip Station",
+      "Pull-up Bar"
+    ]
+  },
+  {
+    "name": "Pull-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Pull-up Bar"
+    ]
+  },
+  {
+    "name": "Pull-ups wide",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Biceps",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Pull-up Bar"
+    ]
+  },
+  {
+    "name": "Push-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Push-ups 2sec up 2sec down",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Push-ups 4sec down",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Chest",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Push-ups 4sec up",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Chest",
+        "intensity": 3
+      },
+      {
+        "name": "Front shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Reverse Curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 3
+      },
+      {
+        "name": "Biceps",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Barbell curl"
+    ]
+  },
+  {
+    "name": "Reverse dumbbell fly",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Traps",
+        "intensity": 1
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Romanian dead lift",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Lower back",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Rope climb",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Forearms",
+        "intensity": 3
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 2
+      },
+      {
+        "name": "Biceps",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Climbing Rope"
+    ]
+  },
+  {
+    "name": "Rowing Barbell",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Biceps",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Rowing Dumbell",
+    "type": "strength",
+    "muscles": [],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Rowing machines",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 2
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 2
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Rowing Machine"
+    ]
+  },
+  {
+    "name": "Running",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Treadmill",
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Seated calf raises",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Calves",
+        "intensity": 3
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Seated leg curl",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Leg Curl Machine"
+    ]
+  },
+  {
+    "name": "Side Lying Hip Abduction",
+    "type": "strength",
+    "muscles": [],
+    "equipments": []
+  },
+  {
+    "name": "Sissy squat - wall supported",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Sit-ups",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 1
+      },
+      {
+        "name": "Obliques",
+        "intensity": 2
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 3
+      }
+    ],
+    "equipments": []
+  },
+  {
+    "name": "Skipping rope",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Quads",
+        "intensity": 2
+      },
+      {
+        "name": "Calves",
+        "intensity": 3
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Jump Rope"
+    ]
+  },
+  {
+    "name": "Squats",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      },
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 1
+      },
+      {
+        "name": "Lower back",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Barbell",
+      "Squat Rack"
+    ]
+  },
+  {
+    "name": "Standing Barbell",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Barbell"
+    ]
+  },
+  {
+    "name": "Standing overhead dumbbell",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Front shoulders",
+        "intensity": 3
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dumbbell"
+    ]
+  },
+  {
+    "name": "Stationary Bike",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "intensity": 3
+      },
+      {
+        "name": "Calves",
+        "intensity": 2
+      },
+      {
+        "name": "Quads",
+        "intensity": 3
+      },
+      {
+        "name": "Glutes",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Stationary Bike"
+    ]
+  },
+  {
+    "name": "Swimming",
+    "type": "cardio",
+    "muscles": [
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Abdominals",
+        "intensity": 1
+      },
+      {
+        "name": "Forearms",
+        "intensity": 1
+      },
+      {
+        "name": "Triceps",
+        "intensity": 2
+      },
+      {
+        "name": "Rear shoulders",
+        "intensity": 2
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  },
+  {
+    "name": "Vertical leg elevation",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Abdominals",
+        "intensity": 3
+      },
+      {
+        "name": "Lower back",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Dip Station"
+    ]
+  },
+  {
+    "name": "Vertical pull",
+    "type": "strength",
+    "muscles": [
+      {
+        "name": "Rear shoulders",
+        "intensity": 1
+      },
+      {
+        "name": "Lats",
+        "intensity": 3
+      },
+      {
+        "name": "Biceps",
+        "intensity": 2
+      },
+      {
+        "name": "Traps middle",
+        "intensity": 1
+      }
+    ],
+    "equipments": [
+      "Bodyweight"
+    ]
+  }
+]

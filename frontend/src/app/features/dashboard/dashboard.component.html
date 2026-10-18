@@ -1,0 +1,256 @@
+<div class="page">
+  <div class="page-header">
+    <nav class="workout-subnav">
+      <a routerLink="/dashboard" routerLinkActive="active">{{ 'NAV.DASHBOARD' | translate }}</a>
+      <a routerLink="/workouts" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ 'NAV.SESSIONS' | translate }}</a>
+      @if (auth.loggedIn()) {
+        <a routerLink="/templates" routerLinkActive="active">{{ 'NAV.TEMPLATES' | translate }}</a>
+        <a routerLink="/circuits" routerLinkActive="active">{{ 'NAV.CIRCUITS' | translate }}</a>
+        <a routerLink="/exercises" routerLinkActive="active">{{ 'NAV.EXERCISES' | translate }}</a>
+        <a routerLink="/equipments" routerLinkActive="active">{{ 'NAV.EQUIPMENTS' | translate }}</a>
+      }
+    </nav>
+  </div>
+
+  <div class="workout-toolbar">
+    <div class="workout-toolbar-left">
+      @if (auth.loggedIn() && users.length > 1) {
+        <div class="toolbar-group">
+          <label class="toolbar-label">{{ 'WORKOUTS.VIEW_USER' | translate }}</label>
+          <select class="filter-select" [(ngModel)]="selectedUserId" (ngModelChange)="onUserChange()">
+            @for (u of users; track u.id) {
+              <option [ngValue]="u.id">{{ u.pseudo }}</option>
+            }
+          </select>
+        </div>
+        <div class="toolbar-divider"></div>
+      }
+      <div class="toolbar-group">
+        <label class="toolbar-label">{{ 'DASHBOARD.VIEWING_FROM' | translate }}</label>
+        <div class="groupby-toggle">
+          @for (p of PRESETS; track p) {
+            <button class="groupby-btn" [class.active]="activePreset === p" (click)="applyPreset(p)">
+              {{ 'DASHBOARD.PRESET_' + p.toUpperCase() | translate }}
+            </button>
+          }
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <input type="date" class="form-control" [(ngModel)]="dateFrom" (change)="onCustomDate()" />
+        <span class="date-sep">→</span>
+        <input type="date" class="form-control" [(ngModel)]="dateTo" (change)="onCustomDate()" />
+      </div>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading">{{ 'DASHBOARD.LOADING' | translate }}</div>
+  } @else if (error) {
+    <div class="error">{{ error }}</div>
+  } @else {
+
+    <!-- Stats row -->
+    <div class="dash-stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ totalWorkouts }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.STAT_WORKOUTS' | translate }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ totalExercises }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.STAT_EXERCISES' | translate }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">{{ formattedWeight }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.STAT_WEIGHT' | translate }}</div>
+      </div>
+    </div>
+
+    @if (calMonths.length > 0) {
+      <!-- Activity calendar -->
+      <div class="card dash-chart-card">
+        <div class="chart-title">{{ 'DASHBOARD.CHART_CALENDAR' | translate }}</div>
+        <div class="cal-months-grid" #calGrid (scroll)="onCalendarScroll($event)">
+          @for (month of calMonths; track month.year + '-' + month.monthIndex) {
+            <div class="cal-month-card">
+              <div class="cal-month-header">{{ month.monthKey | translate }} {{ month.year }}</div>
+              <div class="cal-month-grid">
+                @for (key of DOW_KEYS; track key) {
+                  <div class="cal-dow-header">{{ 'DAYS.' + key | translate }}</div>
+                }
+                @for (week of month.weeks; track $index) {
+                  @for (cell of week; track cell.date) {
+                    <div [class]="calDayCellClass(cell)" [title]="calDayCellTitle(cell)" (click)="onCalDayClick(cell)">
+                      <span class="cal-day-num">{{ cell.day }}</span>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (totalWorkouts === 0) {
+      <div class="empty">{{ 'DASHBOARD.EMPTY' | translate }}</div>
+    } @else {
+
+      <!-- Workouts per week -->
+      <div class="card dash-chart-card">
+        <div class="chart-title">{{ 'DASHBOARD.CHART_WEEK' | translate }}</div>
+        <div class="week-chart-wrap">
+          <div class="bar-y-axis">
+            <span class="bar-y-tick" [style.bottom.px]="yTickPx(4)">4</span>
+            <span class="bar-y-tick" [style.bottom.px]="yTickPx(2)">2</span>
+            <span class="bar-y-tick" [style.bottom.px]="yTickPx(0)">0</span>
+          </div>
+          <div class="bar-chart-scroll" #sessionsScroll (scroll)="onSessionsScroll($event)">
+            <div class="bar-chart-inner">
+              @for (bar of weeksChart; track bar.label) {
+                @if (bar.yearStart) {
+                  <div class="bar-year-sep">
+                    <div class="bar-year-line"></div>
+                    <span class="bar-year-num">{{ bar.yearStart }}</span>
+                  </div>
+                }
+                <div class="bar-col" [title]="bar.label + ': ' + bar.count">
+                  <div class="bar-fill" [class.bar-zero]="bar.count === 0" [style.height.px]="weekBarPx(bar.count)"></div>
+                  <span class="bar-x-label">{{ bar.label }}</span>
+                </div>
+              }
+              <div class="bar-ref-line" [style.bottom.px]="refLinePx(2)"></div>
+              <div class="bar-ref-line" [style.bottom.px]="refLinePx(4)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volume per week -->
+      <div class="card dash-chart-card">
+        <div class="chart-title">{{ 'DASHBOARD.CHART_VOLUME_WEEK' | translate }}</div>
+        <div class="week-chart-wrap">
+          <div class="bar-y-axis bar-y-axis-vol">
+            <span class="bar-y-tick" [style.bottom.px]="volYTickPx(maxVolumeWeek)">{{ formatVol(maxVolumeWeek) }}</span>
+            <span class="bar-y-tick" [style.bottom.px]="volYTickPx(maxVolumeWeek/2)">{{ formatVol(maxVolumeWeek/2) }}</span>
+            <span class="bar-y-tick" [style.bottom.px]="volYTickPx(0)">0</span>
+          </div>
+          <div class="bar-chart-scroll" #volumeScroll (scroll)="onVolumeScroll($event)">
+            <div class="bar-chart-inner">
+              @for (bar of volumeWeeksChart; track bar.label) {
+                @if (bar.yearStart) {
+                  <div class="bar-year-sep">
+                    <div class="bar-year-line"></div>
+                    <span class="bar-year-num">{{ bar.yearStart }}</span>
+                  </div>
+                }
+                <div class="bar-col" [title]="bar.label + ': ' + formatVol(bar.volume)">
+                  <div class="bar-fill bar-fill-volume" [class.bar-zero]="bar.volume === 0" [style.height.px]="volumeBarPx(bar.volume)"></div>
+                  <span class="bar-x-label">{{ bar.label }}</span>
+                </div>
+              }
+              <div class="bar-ref-line" [style.bottom.px]="volBarRefPx(maxVolumeWeek)"></div>
+              <div class="bar-ref-line" [style.bottom.px]="volBarRefPx(maxVolumeWeek/2)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strength progression -->
+      @if (strengthExercises.length > 0) {
+        <div class="card dash-chart-card">
+          <div class="prog-header">
+            <span class="chart-title">{{ 'DASHBOARD.CHART_PROGRESS' | translate }}</span>
+            <select class="filter-select prog-select" [(ngModel)]="selectedProgressEx" (ngModelChange)="onProgressExChange()">
+              @for (name of strengthExercises; track name) {
+                <option [value]="name">{{ name }}</option>
+              }
+            </select>
+          </div>
+          @if (progressPoints.length < 2) {
+            <p class="prog-empty">{{ 'DASHBOARD.PROGRESS_EMPTY' | translate }}</p>
+          } @else {
+            <div class="prog-scroll">
+              <svg [attr.width]="progressSvgWidth()" [attr.height]="PROG_H + 20" class="prog-svg">
+                @for (t of progressYTicks(); track t.val) {
+                  <line [attr.x1]="PROG_LEFT" [attr.y1]="t.y" [attr.x2]="progressSvgWidth()" [attr.y2]="t.y" class="prog-grid" />
+                  <text [attr.x]="PROG_LEFT - 4" [attr.y]="t.y + 4" class="prog-y-label">{{ t.val }}</text>
+                }
+                <path [attr.d]="progressLine('maxWeight')" class="prog-line prog-line-weight" fill="none" />
+                <path [attr.d]="progressLine('est1RM')" class="prog-line prog-line-1rm" fill="none" />
+                @for (pt of progressPoints; track pt.date; let i = $index) {
+                  <circle [attr.cx]="progressX(i)" [attr.cy]="progressY(pt.maxWeight)" r="3.5" class="prog-dot-weight">
+                    <title>{{ pt.date }}: {{ pt.maxWeight }} kg</title>
+                  </circle>
+                  <circle [attr.cx]="progressX(i)" [attr.cy]="progressY(pt.est1RM)" r="3" class="prog-dot-1rm">
+                    <title>{{ pt.date }}: {{ pt.est1RM }} kg (est. 1RM)</title>
+                  </circle>
+                  @if (showProgressXLabel(i)) {
+                    <text [attr.x]="progressX(i)" [attr.y]="PROG_H + 14" class="prog-x-label">{{ formatProgressDate(pt.date) }}</text>
+                  }
+                }
+              </svg>
+            </div>
+            <div class="prog-legend">
+              <span class="prog-legend-item">
+                <svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke-width="2" class="prog-legend-weight"/></svg>
+                {{ 'DASHBOARD.PROGRESS_MAXW' | translate }}
+              </span>
+              <span class="prog-legend-item">
+                <svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke-width="2" stroke-dasharray="5,3" class="prog-legend-1rm"/></svg>
+                {{ 'DASHBOARD.PROGRESS_1RM' | translate }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Top 5 + Day of week -->
+      <div class="dash-charts-row">
+
+        <!-- Top 5 exercises -->
+        <div class="card dash-chart-card">
+          <div class="chart-title">{{ 'DASHBOARD.CHART_TOP5' | translate }}</div>
+          <div class="top5-list">
+            @for (ex of top5; track ex.name; let i = $index) {
+              <div class="top5-row">
+                <span class="top5-rank">{{ i + 1 }}</span>
+                <div class="top5-name-wrap">
+                  <div class="top5-name">{{ ex.name }}</div>
+                  <div class="top5-bar" [style.width.%]="top5BarPct(ex.count)"></div>
+                </div>
+                <span class="top5-count">× {{ ex.count }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Day of week distribution -->
+        <div class="card dash-chart-card">
+          <div class="chart-title">{{ 'DASHBOARD.CHART_DOW' | translate }}</div>
+          <div class="dow-chart-inner">
+            @for (d of dowChart; track d.day) {
+              <div class="dow-col" [title]="d.day + ': ' + d.count">
+                <div class="dow-spacer" [style.flex-grow]="maxDowCount - d.count"></div>
+                <span class="dow-value">{{ d.count || '' }}</span>
+                <div class="dow-fill" [class.bar-zero]="d.count === 0" [style.flex-grow]="d.count || 0.05"></div>
+                <span class="dow-label">{{ d.day }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Muscle heatmap -->
+      <div class="card dash-chart-card">
+        <div class="chart-title">{{ 'DASHBOARD.CHART_MUSCLES' | translate }}</div>
+        <app-muscle-selector
+          [selectedMuscles]="aggregatedMuscles"
+          [muscleExercises]="muscleExercises"
+          [readonly]="true"
+        ></app-muscle-selector>
+      </div>
+
+    }
+  }
+</div>

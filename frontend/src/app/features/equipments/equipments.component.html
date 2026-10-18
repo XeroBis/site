@@ -1,0 +1,114 @@
+<div class="page">
+  <div class="page-header">
+    <nav class="workout-subnav">
+      <a routerLink="/dashboard" routerLinkActive="active">{{ 'NAV.DASHBOARD' | translate }}</a>
+      <a routerLink="/workouts" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ 'NAV.SESSIONS' | translate }}</a>
+      @if (auth.loggedIn()) {
+        <a routerLink="/templates" routerLinkActive="active">{{ 'NAV.TEMPLATES' | translate }}</a>
+        <a routerLink="/circuits" routerLinkActive="active">{{ 'NAV.CIRCUITS' | translate }}</a>
+        <a routerLink="/exercises" routerLinkActive="active">{{ 'NAV.EXERCISES' | translate }}</a>
+        <a routerLink="/equipments" routerLinkActive="active">{{ 'NAV.EQUIPMENTS' | translate }}</a>
+      }
+    </nav>
+  </div>
+
+  <div class="workout-toolbar">
+    <div class="workout-toolbar-left">
+      <div class="toolbar-group">
+        <input
+          [(ngModel)]="filterText"
+          (ngModelChange)="onFilterChange()"
+          type="text"
+          [placeholder]="'EQUIPMENTS.SEARCH_PLACEHOLDER' | translate"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="workout-toolbar-right">
+      <button class="btn btn-primary" (click)="showForm = !showForm">
+        {{ showForm ? ('COMMON.CANCEL' | translate) : ('EQUIPMENTS.NEW' | translate) }}
+      </button>
+    </div>
+  </div>
+
+  @if (showForm) {
+  <div class="card form-card">
+    <h2>{{ 'EQUIPMENTS.ADD_TITLE' | translate }}</h2>
+    <div class="form-row">
+      <div class="form-group flex-2">
+        <label>{{ 'EQUIPMENTS.NAME' | translate }}</label>
+        <input [(ngModel)]="newName" type="text" [placeholder]="'EQUIPMENTS.NAME_PLACEHOLDER' | translate" class="form-control" maxlength="100" />
+      </div>
+    </div>
+    @if (saveError) {
+      <div class="error">{{ saveError }}</div>
+    }
+    @if (saveSuccess) {
+      <div class="success">{{ saveSuccess }}</div>
+    }
+    <button (click)="addEquipment()" [disabled]="saving" class="btn btn-primary">
+      {{ saving ? ('EQUIPMENTS.SAVING' | translate) : ('EQUIPMENTS.ADD_BTN' | translate) }}
+    </button>
+  </div>
+  }
+
+  <!-- Equipment list -->
+  @if (loading) {
+    <div class="loading">{{ 'EQUIPMENTS.LOADING' | translate }}</div>
+  }
+  @if (error) {
+    <div class="error">{{ error }}</div>
+  }
+
+  @if (!loading && equipments.length === 0 && !error) {
+    <div class="empty">
+      {{ (filterText ? 'EQUIPMENTS.EMPTY_FILTER' : 'EQUIPMENTS.EMPTY') | translate }}
+    </div>
+  }
+
+  @if (equipments.length > 0) {
+    <div class="card exercise-table-card">
+      <table class="exercise-table">
+        <thead>
+          <tr>
+            <th>{{ 'EQUIPMENTS.NAME' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (eq of equipments; track eq.id) {
+            <tr>
+              <td>
+                @if (editingId === eq.id) {
+                  <input [(ngModel)]="editingName" type="text" class="form-control" maxlength="100" />
+                } @else {
+                  {{ eq.name }}
+                }
+              </td>
+              <td>
+                <div class="row-actions">
+                  @if (editingId === eq.id) {
+                    <button (click)="saveEdit(eq)" class="btn btn-primary btn-sm">{{ 'EQUIPMENTS.SAVE_BTN' | translate }}</button>
+                    <button (click)="cancelEdit()" class="btn btn-ghost btn-sm">{{ 'EQUIPMENTS.CANCEL' | translate }}</button>
+                  } @else if (confirmDeleteId === eq.id) {
+                    <span class="delete-confirm-label">{{ 'EQUIPMENTS.DELETE_CONFIRM' | translate }}</span>
+                    <button (click)="confirmDelete()" class="btn btn-danger btn-sm">{{ 'EQUIPMENTS.DELETE' | translate }}</button>
+                    <button (click)="confirmDeleteId = null" class="btn btn-ghost btn-sm">{{ 'EQUIPMENTS.CANCEL' | translate }}</button>
+                  } @else {
+                    <button (click)="startEdit(eq)" class="btn btn-ghost btn-sm">{{ 'EQUIPMENTS.EDIT' | translate }}</button>
+                    <button (click)="delete(eq.id)" class="btn btn-danger btn-sm">{{ 'EQUIPMENTS.DELETE' | translate }}</button>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (loadingMore) {
+    <div class="loading-more">{{ 'COMMON.LOADING' | translate }}</div>
+  }
+  <div #scrollSentinel class="scroll-sentinel"></div>
+</div>

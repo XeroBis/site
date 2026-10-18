@@ -1,0 +1,47 @@
+<div class="page">
+  <div class="page-header">
+    <h1>{{ 'EDIT_EXERCISE.TITLE' | translate }}</h1>
+    <a routerLink="/exercises" class="btn btn-ghost">{{ 'EDIT_EXERCISE.CANCEL' | translate }}</a>
+  </div>
+
+  @if (loading) {
+    <div class="loading">{{ 'EDIT_EXERCISE.LOADING' | translate }}</div>
+  }
+  @if (loadError) {
+    <div class="error">{{ loadError }}</div>
+  }
+
+  @if (!loading && !loadError) {
+    <div class="card form-card">
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label>{{ 'EXERCISES.NAME' | translate }}</label>
+          <input [(ngModel)]="name" type="text" class="form-control" maxlength="100" />
+        </div>
+        <div class="form-group">
+          <label>{{ 'EXERCISES.TYPE' | translate }}</label>
+          <select [(ngModel)]="type" class="form-control">
+            <option value="strength">{{ 'EXERCISES.STRENGTH' | translate }}</option>
+            <option value="cardio">{{ 'EXERCISES.CARDIO' | translate }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{ 'EXERCISES.MUSCLES' | translate }}</label>
+        <app-muscle-selector [(selectedMuscles)]="selectedMuscles"></app-muscle-selector>
+      </div>
+      <div class="form-group">
+        <label>{{ 'EXERCISES.EQUIPMENTS' | translate }}</label>
+        <app-equipment-selector [(selected)]="selectedEquipments"></app-equipment-selector>
+      </div>
+      @if (saveError) {
+        <div class="error">{{ saveError }}</div>
+      }
+      <div class="form-actions">
+        <button (click)="save()" [disabled]="saving" class="btn btn-primary">
+          {{ saving ? ('EDIT_EXERCISE.SAVING' | translate) : ('EDIT_EXERCISE.SAVE_BTN' | translate) }}
+        </button>
+      </div>
+    </div>
+  }
+</div>

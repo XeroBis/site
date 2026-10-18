@@ -1,0 +1,8 @@
+FROM node:22-alpine
+
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm ci --prefix /app && mv /app/node_modules /node_modules
+
+EXPOSE 4200
+CMD ["node", "/node_modules/.bin/ng", "serve", "--host", "0.0.0.0", "--poll", "2000"]
